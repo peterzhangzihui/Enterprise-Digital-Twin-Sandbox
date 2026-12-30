@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3D 数字孪生教学沙盘创作 SOP 与规范 V1.0.1</title>
+<title>3D 数字孪生教学沙盘创作 SOP 与规范 V1.0.2</title>
 <style>
 :root{--bg:#0b1522;--panel:#101e30;--text:#1c2b3a;--muted:#5c7083;--accent:#0891b2;--border:#e2e8f0;--soft:#f4f8fb}
 *{box-sizing:border-box}
@@ -40,7 +40,7 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 </head>
 <body>
 <header class="topbar">
-  <div class="t1">3D 数字孪生教学沙盘创作 SOP 与规范 · V1.0.1</div>
+  <div class="t1">3D 数字孪生教学沙盘创作 SOP 与规范 · V1.0.2</div>
   <div class="t2">《一张订单的两种旅程》v0.1.0 → v1.0.0 实战沉淀 · 单文件离线可用</div>
 </header>
 <div class="layout">
@@ -73,13 +73,15 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 <a class="toc-h3" href="#62" data-target="62">6.2 五条提示音规则（用户验收通过的定稿逻辑）</a>
 <a class="toc-h2" href="#7" data-target="7">7. 测试验证规范（不过测试不发布）</a>
 <a class="toc-h3" href="#71-3d" data-target="71-3d">7.1 正确的浏览器环境（3D 页面专用）</a>
+<a class="toc-h3" href="#73-loop" data-target="73-loop">7.3 案例测试与用户角色测试强制 Loop</a>
+<a class="toc-h3" href="#74-multi-agent" data-target="74-multi-agent">7.4 多 Agent 双模式角色造型与汇聚语义</a>
 <a class="toc-h2" href="#8-doubao-html-present_files" data-target="8-doubao-html-present_files">8. 发布与交付规范（doubao-html + present_files）</a>
 <a class="toc-h3" href="#81" data-target="81">8.1 覆盖发布同一在线应用</a>
 <a class="toc-h3" href="#82" data-target="82">8.2 交付给用户</a>
 <a class="toc-h2" href="#9" data-target="9">9. 常见坑与排障速查表</a>
 <a class="toc-h2" href="#10" data-target="10">10. 调试与测试接口约定（建议新项目保留）</a>
 <a class="toc-h2" href="#a-prompt" data-target="a-prompt">附录 A：新项目一键启动 Prompt 模板（可直接复制改括号）</a></nav>
-  <main class="content" id="docBody"><h1 id="3d-sop-v10">3D 数字孪生教学沙盘创作 SOP 与规范（V1.0.1）</h1>
+  <main class="content" id="docBody"><h1 id="3d-sop-v10">3D 数字孪生教学沙盘创作 SOP 与规范（V1.0.2）</h1>
 <blockquote>
 <p><strong>适用对象</strong>：用豆包 / AI Agent 开发面向企业培训、课堂讲解、业务对比演示的 3D 数字孪生沙盘、多 Agent 指挥中心、3D 流程演示网页。
 <strong>沉淀来源</strong>：《一张订单的两种旅程》3D 沙盘从 <code>v0.1.0</code> 迭代到 <code>v1.0.0</code> 的完整实测经验（十余轮真实课堂视角反馈与逐条自动化验证）。
@@ -360,6 +362,22 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 <li><strong>交互功能实测</strong>：每个新增交互用 Playwright 真实点击/拖拽/键盘触发并断言结果（如拖分隔条后量面板宽度和 canvas 宽度、双击复位、复制提示词读剪贴板、提示音开关与 AudioContext <code>state</code> 切换、折叠后相机 zoom 生效）。</li>
 <li><strong>截图人工目检</strong>：至少看 2～3 张关键状态截图，检查：图标是否残留旧元素、文字是否有孤字换行、连线是否交叉压字、新按钮位置是否顺手、图例是否对得上。脚本断言过了也要过一遍眼睛。</li>
 </ol>
+<hr />
+<h3 id="73-loop">7.3 案例测试与用户角色测试强制 Loop（V1.0.2 新增，全局记忆同步）</h3>
+<ol>
+<li><strong>先设计、再测试</strong>：编码前先写测试方案（如 <code>tests/test-plan.md</code>），明确至少三类用户角色（如学员、授课讲师、乱序边界操作者），为每个角色写出真实场景、操作步骤与预期结果。</li>
+<li><strong>不只测“不报错/不重叠”</strong>：必须包含案例测试（角色语义、权限、几何造型、流程汇聚关系、进度终值、音效、持久化）与用户角色流程测试（从学员/讲师视角完整走通业务认知链路，外加乱序点击、连切模式、跳步等异常边界）。</li>
+<li><strong>Loop 到全绿才交付</strong>：任何一项案例测试、用户角色测试或截图人工目检未通过，都必须定位根因、修改产品并<strong>重跑完整套件</strong>；严禁只跑失败项就宣布通过。测试中对位置类断言要显式调用布局刷新或等待真实状态就绪，避免软渲染低帧率下的过渡帧误报。</li>
+<li><strong>交付必须附测试报告</strong>：交付成果时一并提交正式测试报告（角色与用例、跑了哪几轮 Loop、每轮发现了什么问题、根因、修复措施、最终通过率与复现命令、截图清单），并在交付说明中明确给出测试结论。</li>
+<li><strong>修改后留存证据</strong>：测试截图存入项目 <code>tests/screenshots/</code>，机器可读结果存入 <code>tests/test-results.json</code>，随版本一起提交 Git。</li>
+</ol>
+<h3 id="74-multi-agent">7.4 多 Agent 双模式角色造型与汇聚语义（V1.0.2 新增）</h3>
+<ul>
+<li><strong>传统模式</strong>用立体人像（头、发、西装、白衬衫、腿、手臂）+ 人工称谓（如销售专员、经营主管），禁止出现 Agent 或点开 Agent 详情；<strong>AI 模式</strong>用立体机器人（方头、面罩双目、天线、胸口核心）+ Agent 称谓，才可点击查看诊断卡。两类造型均不带圆形底座。</li>
+<li><strong>中央统一数据载体双模式一致</strong>：传统与 AI 都显示同一个简洁立体半球，球外不再套圆环或多余圆圈。</li>
+<li><strong>传统人工对齐也要向半球汇聚</strong>：按每一步真实业务把需要对齐的专员与经营主管连线到中央半球（如体检拉异常部门、交叉核实拉相关部门、归因拉供应链生产财务、落地六方拉齐），未参与角色不连线；传统用暖琥珀线/慢速光点表示人工汇报，AI 用青色线/光点表示数据实时汇聚，图例线色同步变化并写明承载内容。</li>
+<li><strong>四步进度条必须闭环</strong>：第 1～4 步依次为 25%、50%、75%、100%，四步演示结束停留在 100%，禁止永远停在 87.5% 缺口。</li>
+</ul>
 <hr />
 <h2 id="8-doubao-html-present_files">8. 发布与交付规范（doubao-html + present_files）</h2>
 <h3 id="81">8.1 覆盖发布同一在线应用</h3>
