@@ -2,7 +2,7 @@ import sys, json, time, os
 from playwright.sync_api import sync_playwright
 
 ROOT = '/home/user/Doubao/chats/38462718809536770'
-HTML_URL = f'file://{ROOT}/versions/一张订单的两种旅程-MVP-v1.0.1.html'
+HTML_URL = f'file://{ROOT}/versions/一张订单的两种旅程-MVP-v1.1.0.html'
 OUT_DIR = f'{ROOT}/tests'
 SHOT_DIR = f'{OUT_DIR}/screenshots'
 os.makedirs(SHOT_DIR, exist_ok=True)
@@ -477,6 +477,24 @@ with sync_playwright() as p:
         ctx3.close()
         return '84 组全量布局矩阵（48 组主流程 + 36 组场景页）DOM 重叠 = 0，0 pageerror'
     run_case('M-01', 'M', '84 组分辨率×模式×幕×折叠与场景页零重叠矩阵', m01)
+
+    # C-11 跨项目「流程放大镜」联动卡片校验
+    ctx4, plink, errs4 = open_fresh(browser, {'width': 1366, 'height': 768}, offline=True)
+    def c11():
+        assert plink.locator('#magnifierCard').count() == 1, '缺少流程放大镜卡片'
+        href_on = plink.get_attribute('#mgOnlineLink', 'href')
+        assert href_on and 'app_17mybhwejzf' in href_on, f'在线链接不对: {href_on}'
+        href_local = plink.get_attribute('#mgLocalLink', 'href')
+        local_abs = os.path.normpath(os.path.join(ROOT, href_local))
+        assert os.path.isfile(local_abs), f'仓库内离线目标不存在: {local_abs}'
+        plink.locator('#magnifierCard').scroll_into_view_if_needed()
+        plink.wait_for_timeout(120)
+        geo = plink.evaluate("() => { const r=document.querySelector('#magnifierCard').getBoundingClientRect(); const pr=document.querySelector('.panel').getBoundingClientRect(); return {left:r.left,right:r.right,pright:pr.right,width:r.width}; }")
+        assert geo['right'] <= geo['pright'] + 1 and geo['width'] > 180, f'卡片横向溢出: {geo}'
+        assert not errs4, f'联动卡片页报错: {errs4}'
+        return f'放大镜卡片在线/离线链接有效，1366px 下无横向溢出（卡片宽 {round(geo["width"])}px）'
+    run_case('C-11', 'C', '流程放大镜跨项目入口卡片链接与布局校验', c11)
+    ctx4.close()
 
     browser.close()
 
