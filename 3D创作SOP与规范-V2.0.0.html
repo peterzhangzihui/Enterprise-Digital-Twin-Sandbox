@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3D 数字孪生教学沙盘创作 SOP 与规范 V1.0.2</title>
+<title>3D创作SOP与规范 V2.0.0</title>
 <style>
 :root{--bg:#0b1522;--panel:#101e30;--text:#1c2b3a;--muted:#5c7083;--accent:#0891b2;--border:#e2e8f0;--soft:#f4f8fb}
 *{box-sizing:border-box}
@@ -40,64 +40,110 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 </head>
 <body>
 <header class="topbar">
-  <div class="t1">3D 数字孪生教学沙盘创作 SOP 与规范 · V1.0.2</div>
+  <div class="t1">3D创作SOP与规范 · V2.0.0</div>
   <div class="t2">《一张订单的两种旅程》v0.1.0 → v1.0.0 实战沉淀 · 单文件离线可用</div>
 </header>
 <div class="layout">
-  <nav class="sidebar" id="tocNav"><div class="st">目录导航（点击直达）</div><a class="toc-h2" href="#0-30-sop" data-target="0-30-sop">0. 30 秒速用：怎么把这套 SOP 用起来</a>
-<a class="toc-h2" href="#1" data-target="1">1. 开工对齐：先定四件事，再写第一行代码</a>
-<a class="toc-h3" href="#11" data-target="11">1.1 四件事确认单（缺一不可）</a>
-<a class="toc-h3" href="#12-70" data-target="12-70">1.2 推荐推进节奏（已被验证比一次性大改省 70% 返工）</a>
-<a class="toc-h2" href="#2-git-github" data-target="2-git-github">2. Git + GitHub 版本管理与单文件工程规范</a>
-<a class="toc-h3" href="#21" data-target="21">2.1 目录与文件约定</a>
-<a class="toc-h3" href="#22" data-target="22">2.2 版本号规则（语义化版本）</a>
-<a class="toc-h3" href="#23-github-ssh" data-target="23-github-ssh">2.3 云电脑推 GitHub 的 SSH 经验（实测）</a>
-<a class="toc-h3" href="#24-html" data-target="24-html">2.4 单文件自包含 HTML 铁律</a>
-<a class="toc-h3" href="#25-html" data-target="25-html">2.5 修改大 HTML 的防毁文件规范（血泪教训）</a>
-<a class="toc-h2" href="#3-3d" data-target="3-3d">3. 3D 空间与视觉规范（学员一眼看懂的前提）</a>
-<a class="toc-h3" href="#31" data-target="31">3.1 建筑与配色：低饱和、强区分、有留白</a>
-<a class="toc-h3" href="#32" data-target="32">3.2 建筑间距、道路与楼顶：先防穿模，再去装饰</a>
-<a class="toc-h2" href="#4" data-target="4">4. 标签与引线体系（本项目最核心、最易踩坑的规范）</a>
-<a class="toc-h3" href="#41-dom-3d-sprite" data-target="41-dom-3d-sprite">4.1 文字渲染：只用原生 DOM，绝不用 3D 位图 Sprite 写字</a>
-<a class="toc-h3" href="#42" data-target="42">4.2 三类信息必须“形态 + 颜色 + 引线”三重区分（不能只靠颜色区分）</a>
-<a class="toc-h3" href="#43" data-target="43">4.3 锚点、位置与引线的硬规则</a>
-<a class="toc-h3" href="#44" data-target="44">4.4 自动布局避让 + 手动微调持久化</a>
-<a class="toc-h2" href="#5" data-target="5">5. 页面布局与授课交互规范</a>
-<a class="toc-h3" href="#51" data-target="51">5.1 顶栏：三段式、语义图标、去英文重复</a>
-<a class="toc-h3" href="#52" data-target="52">5.2 左上流程进度与标题区：上下排列，不横排错行</a>
-<a class="toc-h3" href="#53" data-target="53">5.3 底部控制栏：紧凑单行，空格键控场</a>
-<a class="toc-h3" href="#54-vs" data-target="54-vs">5.4 流程讲解页 vs 业务场景页：职责分明、不来回乱跳</a>
-<a class="toc-h3" href="#55" data-target="55">5.5 右侧面板折叠与宽度拖拽</a>
-<a class="toc-h2" href="#6-web-audio" data-target="6-web-audio">6. Web Audio 音效与背景音乐规范（课堂可控第一）</a>
-<a class="toc-h3" href="#61" data-target="61">6.1 双轨分离、默认策略</a>
-<a class="toc-h3" href="#62" data-target="62">6.2 五条提示音规则（用户验收通过的定稿逻辑）</a>
-<a class="toc-h2" href="#7" data-target="7">7. 测试验证规范（不过测试不发布）</a>
-<a class="toc-h3" href="#71-3d" data-target="71-3d">7.1 正确的浏览器环境（3D 页面专用）</a>
-<a class="toc-h3" href="#73-loop" data-target="73-loop">7.3 案例测试与用户角色测试强制 Loop</a>
-<a class="toc-h3" href="#74-multi-agent" data-target="74-multi-agent">7.4 多 Agent 双模式角色造型与汇聚语义</a>
-<a class="toc-h2" href="#8-doubao-html-present_files" data-target="8-doubao-html-present_files">8. 发布与交付规范（doubao-html + present_files）</a>
-<a class="toc-h3" href="#81" data-target="81">8.1 覆盖发布同一在线应用</a>
-<a class="toc-h3" href="#82" data-target="82">8.2 交付给用户</a>
-<a class="toc-h2" href="#9" data-target="9">9. 常见坑与排障速查表</a>
-<a class="toc-h2" href="#10" data-target="10">10. 调试与测试接口约定（建议新项目保留）</a>
-<a class="toc-h2" href="#a-prompt" data-target="a-prompt">附录 A：新项目一键启动 Prompt 模板（可直接复制改括号）</a></nav>
-  <main class="content" id="docBody"><h1 id="3d-sop-v10">3D 数字孪生教学沙盘创作 SOP 与规范（V1.0.2）</h1>
+  <nav class="sidebar" id="tocNav"><div class="st">目录导航（点击直达）</div>
+<a class="toc-h2" href="#文档版本管理-本文档自身的版本规则" data-target="文档版本管理-本文档自身的版本规则">文档版本管理（本文档自身的版本规则）</a>
+<a class="toc-h3" href="#历史版本记录" data-target="历史版本记录">历史版本记录</a>
+<a class="toc-h2" href="#0-30-秒速用-怎么把这套-sop-用起来" data-target="0-30-秒速用-怎么把这套-sop-用起来">0. 30 秒速用：怎么把这套 SOP 用起来</a>
+<a class="toc-h2" href="#1-开工对齐-先定四件事-再写第一行代码" data-target="1-开工对齐-先定四件事-再写第一行代码">1. 开工对齐：先定四件事，再写第一行代码</a>
+<a class="toc-h3" href="#1-1-四件事确认单-缺一不可" data-target="1-1-四件事确认单-缺一不可">1.1 四件事确认单（缺一不可）</a>
+<a class="toc-h3" href="#1-2-推荐推进节奏-已被验证比一次性大改省-70-返工" data-target="1-2-推荐推进节奏-已被验证比一次性大改省-70-返工">1.2 推荐推进节奏（已被验证比一次性大改省 70% 返工）</a>
+<a class="toc-h2" href="#2-git-github-版本管理与单文件工程规范" data-target="2-git-github-版本管理与单文件工程规范">2. Git + GitHub 版本管理与单文件工程规范</a>
+<a class="toc-h3" href="#2-1-目录与文件约定" data-target="2-1-目录与文件约定">2.1 目录与文件约定</a>
+<a class="toc-h3" href="#2-2-版本号规则-语义化版本" data-target="2-2-版本号规则-语义化版本">2.2 版本号规则（语义化版本）</a>
+<a class="toc-h3" href="#2-3-云电脑推-github-的-ssh-经验-实测" data-target="2-3-云电脑推-github-的-ssh-经验-实测">2.3 云电脑推 GitHub 的 SSH 经验（实测）</a>
+<a class="toc-h3" href="#2-4-单文件自包含-html-铁律" data-target="2-4-单文件自包含-html-铁律">2.4 单文件自包含 HTML 铁律</a>
+<a class="toc-h3" href="#2-5-修改大-html-的防毁文件规范-血泪教训" data-target="2-5-修改大-html-的防毁文件规范-血泪教训">2.5 修改大 HTML 的防毁文件规范（血泪教训）</a>
+<a class="toc-h2" href="#3-3d-空间与视觉规范-学员一眼看懂的前提" data-target="3-3d-空间与视觉规范-学员一眼看懂的前提">3. 3D 空间与视觉规范（学员一眼看懂的前提）</a>
+<a class="toc-h3" href="#3-1-建筑与配色-低饱和-强区分-有留白" data-target="3-1-建筑与配色-低饱和-强区分-有留白">3.1 建筑与配色：低饱和、强区分、有留白</a>
+<a class="toc-h3" href="#3-2-建筑间距-道路与楼顶-先防穿模-再去装饰" data-target="3-2-建筑间距-道路与楼顶-先防穿模-再去装饰">3.2 建筑间距、道路与楼顶：先防穿模，再去装饰</a>
+<a class="toc-h2" href="#4-标签与引线体系-本项目最核心-最易踩坑的规范" data-target="4-标签与引线体系-本项目最核心-最易踩坑的规范">4. 标签与引线体系（本项目最核心、最易踩坑的规范）</a>
+<a class="toc-h3" href="#4-1-文字渲染-只用原生-dom-绝不用-3d-位图-sprite-写字" data-target="4-1-文字渲染-只用原生-dom-绝不用-3d-位图-sprite-写字">4.1 文字渲染：只用原生 DOM，绝不用 3D 位图 Sprite 写字</a>
+<a class="toc-h3" href="#4-2-三类信息必须-形态-颜色-引线-三重区分-不能只靠颜色区分" data-target="4-2-三类信息必须-形态-颜色-引线-三重区分-不能只靠颜色区分">4.2 三类信息必须“形态 + 颜色 + 引线”三重区分（不能只靠颜色区分）</a>
+<a class="toc-h3" href="#4-3-锚点-位置与引线的硬规则" data-target="4-3-锚点-位置与引线的硬规则">4.3 锚点、位置与引线的硬规则</a>
+<a class="toc-h3" href="#4-4-自动布局避让-手动微调持久化" data-target="4-4-自动布局避让-手动微调持久化">4.4 自动布局避让 + 手动微调持久化</a>
+<a class="toc-h2" href="#5-页面布局与授课交互规范" data-target="5-页面布局与授课交互规范">5. 页面布局与授课交互规范</a>
+<a class="toc-h3" href="#5-1-顶栏-三段式-语义图标-去英文重复" data-target="5-1-顶栏-三段式-语义图标-去英文重复">5.1 顶栏：三段式、语义图标、去英文重复</a>
+<a class="toc-h3" href="#5-2-左上流程进度与标题区-上下排列-不横排错行" data-target="5-2-左上流程进度与标题区-上下排列-不横排错行">5.2 左上流程进度与标题区：上下排列，不横排错行</a>
+<a class="toc-h3" href="#5-3-底部控制栏-紧凑单行-空格键控场" data-target="5-3-底部控制栏-紧凑单行-空格键控场">5.3 底部控制栏：紧凑单行，空格键控场</a>
+<a class="toc-h3" href="#5-4-流程讲解页-vs-业务场景页-职责分明-不来回乱跳" data-target="5-4-流程讲解页-vs-业务场景页-职责分明-不来回乱跳">5.4 流程讲解页 vs 业务场景页：职责分明、不来回乱跳</a>
+<a class="toc-h3" href="#5-5-右侧面板折叠与宽度拖拽" data-target="5-5-右侧面板折叠与宽度拖拽">5.5 右侧面板折叠与宽度拖拽</a>
+<a class="toc-h2" href="#6-web-audio-音效与背景音乐规范-课堂可控第一" data-target="6-web-audio-音效与背景音乐规范-课堂可控第一">6. Web Audio 音效与背景音乐规范（课堂可控第一）</a>
+<a class="toc-h3" href="#6-1-双轨分离-默认策略" data-target="6-1-双轨分离-默认策略">6.1 双轨分离、默认策略</a>
+<a class="toc-h3" href="#6-2-五条提示音规则-用户验收通过的定稿逻辑" data-target="6-2-五条提示音规则-用户验收通过的定稿逻辑">6.2 五条提示音规则（用户验收通过的定稿逻辑）</a>
+<a class="toc-h2" href="#7-测试验证规范-不过测试不发布" data-target="7-测试验证规范-不过测试不发布">7. 测试验证规范（不过测试不发布）</a>
+<a class="toc-h3" href="#7-1-正确的浏览器环境-3d-页面专用" data-target="7-1-正确的浏览器环境-3d-页面专用">7.1 正确的浏览器环境（3D 页面专用）</a>
+<a class="toc-h3" href="#7-3-案例测试与用户角色测试强制-loop-v1-0-2-新增-全局记忆同步" data-target="7-3-案例测试与用户角色测试强制-loop-v1-0-2-新增-全局记忆同步">7.3 案例测试与用户角色测试强制 Loop（V1.0.2 新增，全局记忆同步）</a>
+<a class="toc-h3" href="#7-4-多-agent-双模式角色造型与汇聚语义-v1-0-2-新增" data-target="7-4-多-agent-双模式角色造型与汇聚语义-v1-0-2-新增">7.4 多 Agent 双模式角色造型与汇聚语义（V1.0.2 新增）</a>
+<a class="toc-h2" href="#8-发布与交付规范-doubao-html-present_files" data-target="8-发布与交付规范-doubao-html-present_files">8. 发布与交付规范（doubao-html + present_files）</a>
+<a class="toc-h3" href="#8-1-覆盖发布同一在线应用" data-target="8-1-覆盖发布同一在线应用">8.1 覆盖发布同一在线应用</a>
+<a class="toc-h3" href="#8-2-交付给用户" data-target="8-2-交付给用户">8.2 交付给用户</a>
+<a class="toc-h2" href="#9-常见坑与排障速查表" data-target="9-常见坑与排障速查表">9. 常见坑与排障速查表</a>
+<a class="toc-h2" href="#10-调试与测试接口约定-建议新项目保留" data-target="10-调试与测试接口约定-建议新项目保留">10. 调试与测试接口约定（建议新项目保留）</a>
+<a class="toc-h2" href="#附录-a-新项目一键启动-prompt-模板-可直接复制改括号" data-target="附录-a-新项目一键启动-prompt-模板-可直接复制改括号">附录 A：新项目一键启动 Prompt 模板（可直接复制改括号）</a></nav>
+  <main class="content" id="docBody"><h1 id="3d-sop-v200">3D创作SOP与规范（V2.0.0）</h1>
 <blockquote>
 <p><strong>适用对象</strong>：用豆包 / AI Agent 开发面向企业培训、课堂讲解、业务对比演示的 3D 数字孪生沙盘、多 Agent 指挥中心、3D 流程演示网页。
-<strong>沉淀来源</strong>：《一张订单的两种旅程》3D 沙盘从 <code>v0.1.0</code> 迭代到 <code>v1.0.0</code> 的完整实测经验（十余轮真实课堂视角反馈与逐条自动化验证）。
+<strong>沉淀来源</strong>：《一张订单的两种旅程》3D 数字孪生沙盘（v0.1.0→v1.0.0）与《月度经营诊断指挥中心》多 Agent 3D 演示（o2-v0.1.0→v0.4.x）两类项目的完整实测经验（十余轮真实课堂视角反馈、用户角色测试与逐条自动化验证）。
 <strong>目标</strong>：下一个同类 3D 项目<strong>不从零试错</strong>，直接复用已被验证的技术路线、视觉层级、交互手感、音效规则、测试脚本与发布流程，把返工轮次压到最低。</p>
 </blockquote>
 <hr />
-<h2 id="0-30-sop">0. 30 秒速用：怎么把这套 SOP 用起来</h2>
+<h2 id="文档版本管理-本文档自身的版本规则">文档版本管理（本文档自身的版本规则）</h2>
+<ul>
+<li><strong>命名规则</strong>：文件名 = <code>3D创作SOP与规范-V主版本.次版本.修订号.md</code>（HTML 手册同名 <code>.html</code>），文档内标题、HTML 标题、技能 <code>sandbox-3d-sop</code> 内 <code>SOP-full.md</code> 与 <code>SKILL.md</code> 版本号必须保持一致。</li>
+<li><strong>升版本规则</strong>：适用范围扩大或核心结构更名升主版本（如 V1 → V2）；新增章节规范升次版本（如 V1.0 → V1.1）；修正错字、措辞或单个参数升修订号（如 V1.0.1 → V1.0.2）。每次更新同步改 HTML 在线手册与三端技能副本，并提交 Git。</li>
+</ul>
+<h3 id="历史版本记录">历史版本记录</h3>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>名称</th>
+<th>主要变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1.0.0</td>
+<td>2026-12-30</td>
+<td>3D数字孪生沙盘创作SOP与规范</td>
+<td>随《一张订单的两种旅程》定稿沉淀初版</td>
+</tr>
+<tr>
+<td>V1.0.1</td>
+<td>2026-12-30</td>
+<td>3D数字孪生沙盘创作SOP与规范</td>
+<td>增加在线手册滚动目录自动回顶排障条目</td>
+</tr>
+<tr>
+<td>V1.0.2</td>
+<td>2026-12-30</td>
+<td>3D数字孪生沙盘创作SOP与规范</td>
+<td>增加案例测试与用户角色测试强制 Loop、测试报告交付规范及多 Agent 双模式汇聚规范</td>
+</tr>
+<tr>
+<td><strong>V2.0.0</strong></td>
+<td>2026-12-30</td>
+<td><strong>3D创作SOP与规范</strong></td>
+<td>更名为《3D创作SOP与规范》，适用范围由单一数字孪生沙盘扩展为全部 3D 创作（含数字孪生沙盘、月度经营诊断多 Agent 指挥中心等），纳入中央半球无底座与外圈规范、进度条四步 100% 规范</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="0-30-秒速用-怎么把这套-sop-用起来">0. 30 秒速用：怎么把这套 SOP 用起来</h2>
 <ol>
-<li><strong>人工看全局</strong>：打开同目录的《3D数字孪生沙盘创作SOP与规范-V1.0.html》（带侧边目录、吸顶高亮）或本 Markdown。</li>
+<li><strong>人工看全局</strong>：打开同目录的《3D创作SOP与规范-V2.0.0.html》（带侧边目录、吸顶高亮）或本 Markdown。</li>
 <li><strong>新项目开工投喂 AI</strong>：把本 Markdown 全文发给 AI（或确认云电脑已挂载用户级 Skill <code>sandbox-3d-sop</code>，直接说“按 3D 沙盘 SOP 做……”），再附上「附录 A：新项目启动 Prompt 模板」。</li>
 <li><strong>直接借鉴代码骨架</strong>：参考基准项目 <code>versions/一张订单的两种旅程-MVP-v1.0.0.html</code>（单文件离线可跑，含标签布局算法、三类引线绘制、Web Audio 音效模块、Playwright 调试钩子）。</li>
 <li><strong>严守唯一权威源</strong>：源文件只有一份主 HTML，版本快照存 <code>versions/</code>，所有变更走 Git + tag，杜绝“本地一个版、线上一版、聊天记录里又一版”。</li>
 </ol>
 <hr />
-<h2 id="1">1. 开工对齐：先定四件事，再写第一行代码</h2>
-<h3 id="11">1.1 四件事确认单（缺一不可）</h3>
+<h2 id="1-开工对齐-先定四件事-再写第一行代码">1. 开工对齐：先定四件事，再写第一行代码</h2>
+<h3 id="1-1-四件事确认单-缺一不可">1.1 四件事确认单（缺一不可）</h3>
 <table>
 <thead>
 <tr>
@@ -129,7 +175,7 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 </tr>
 </tbody>
 </table>
-<h3 id="12-70">1.2 推荐推进节奏（已被验证比一次性大改省 70% 返工）</h3>
+<h3 id="1-2-推荐推进节奏-已被验证比一次性大改省-70-返工">1.2 推荐推进节奏（已被验证比一次性大改省 70% 返工）</h3>
 <ol>
 <li><strong>需求与故事主线对齐</strong>：确定业务角色、空间区域（3～5 个功能区最舒服）、剧本幕次（4 幕最适合课堂 15～20 分钟演示）。幕名用正式剧本名，不必强造生硬四字词。</li>
 <li><strong>先做 1 个视觉小样（v0.1.0）</strong>：先验证视角、建筑比例、地面明暗、配色层级、标签样式，不急着堆满交互。</li>
@@ -138,8 +184,8 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 <li><strong>验收定稿</strong>：用户明确说“可以收尾/定稿”时打 <code>v1.0.0</code> tag 归档，并立即把新踩的坑沉淀回本文档。</li>
 </ol>
 <hr />
-<h2 id="2-git-github">2. Git + GitHub 版本管理与单文件工程规范</h2>
-<h3 id="21">2.1 目录与文件约定</h3>
+<h2 id="2-git-github-版本管理与单文件工程规范">2. Git + GitHub 版本管理与单文件工程规范</h2>
+<h3 id="2-1-目录与文件约定">2.1 目录与文件约定</h3>
 <pre><code class="language-text">&lt;项目根目录&gt;/（即 Git 仓库根目录）
 ├── &lt;项目名&gt;.html                 # 唯一主工作文件，文件名固定不变（供覆盖发布）
 ├── versions/                     # 每次发版留档，永不覆盖
@@ -149,14 +195,14 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 ├── .gitignore                    # 忽略 .tmp-tool-results/、*.zip、.DS_Store、node_modules/
 └── 3D数字孪生沙盘创作SOP与规范.md  # 项目复用规范
 </code></pre>
-<h3 id="22">2.2 版本号规则（语义化版本）</h3>
+<h3 id="2-2-版本号规则-语义化版本">2.2 版本号规则（语义化版本）</h3>
 <ul>
 <li><strong>MINOR（<code>v0.x.0</code>）</strong>：功能、布局、交互方式、视觉结构变化。</li>
 <li><strong>PATCH（<code>v0.x.y</code>）</strong>：文案、颜色、字号、局部样式微调或小 bug 修复。</li>
 <li><strong>MAJOR（<code>v1.0.0</code>）</strong>：正式验收定稿。</li>
 <li>每个 tag 用附注标签：<code>git tag -a vX.Y.Z -m "版本说明"</code>，连同 <code>main</code> 一起推：<code>git push origin main --tags</code>。</li>
 </ul>
-<h3 id="23-github-ssh">2.3 云电脑推 GitHub 的 SSH 经验（实测）</h3>
+<h3 id="2-3-云电脑推-github-的-ssh-经验-实测">2.3 云电脑推 GitHub 的 SSH 经验（实测）</h3>
 <ul>
 <li><strong>代码是从哪台机器推的，GitHub 上的 SSH Key 名字就标明哪台机器</strong>：本项目从云电脑（Linux <code>vm</code>）推送，Key Title 应为 <code>Doubao(云端电脑)</code>，不要误命名为台式机 <code>Neo-Stock</code>。</li>
 <li><strong>不需要 <code>gh</code> 登录，也不需要 GitHub MCP</strong>：直接用本地 OpenSSH + <code>git push</code> 即可。</li>
@@ -168,21 +214,21 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
   git ls-remote origin refs/heads/main   # 验证读权限
   git push --dry-run origin main         # 验证写/推送权限（最后还要做一次真 push 确认）</code></li>
 </ul>
-<h3 id="24-html">2.4 单文件自包含 HTML 铁律</h3>
+<h3 id="2-4-单文件自包含-html-铁律">2.4 单文件自包含 HTML 铁律</h3>
 <ul>
 <li>Three.js 使用 <strong>r160 源码直接内嵌</strong>在 <code>&lt;script&gt;</code> 块里，不依赖 CDN，保证<strong>断网离线双击 HTML 就能跑</strong>，也避免在线发布丢依赖。</li>
 <li>不引用任何外部图片、外部字体、外部 MP3/MP4 链接（外部链接会过期或破坏离线自包含）。装饰图标一律<strong>内联 SVG</strong>，音效/背景音乐一律 <strong>Web Audio API 实时合成</strong>。</li>
 <li>发布打包时若提示 <code>dependencies_skipped</code> / <code>computed at run time</code> warning，只要 Three.js 已内联、无外链素材，属<strong>已知良性警告</strong>（已实测线上正常）。</li>
 </ul>
-<h3 id="25-html">2.5 修改大 HTML 的防毁文件规范（血泪教训）</h3>
+<h3 id="2-5-修改大-html-的防毁文件规范-血泪教训">2.5 修改大 HTML 的防毁文件规范（血泪教训）</h3>
 <p>内嵌 Three.js 是一个约 67 万字符的<strong>单独巨长行</strong>，业务脚本在另一个 <code>&lt;script&gt;</code> 块中（约 5 万字符）：
 1. <strong>绝不整行打印 Three.js 那一行</strong>（会把工具输出撑爆）。用 Python <code>str.find</code> / 行号过滤只读业务片段。
 2. 修改一律用 <strong>“唯一字符串精确替换 + 断言 <code>s.count(old)==1</code>”</strong>，missing 不为 0 立即中止、不写盘。
 3. <strong>严禁在多次字符串替换后沿用旧的字符偏移量（<code>b1</code>/<code>b2</code>）做切片</strong>——前面替换改变了长度，旧偏移量会把 <code>animate()</code> 等函数拦腰切断（本项目实测踩过，靠 <code>versions/</code> 快照救回）。
 4. 每次改完先抽出业务 <code>&lt;script&gt;</code> 块跑 <strong><code>node --check</code> 语法检查</strong>，过了再开浏览器跑 Playwright；改坏时直接从 <code>versions/</code> 最近快照恢复重打补丁。</p>
 <hr />
-<h2 id="3-3d">3. 3D 空间与视觉规范（学员一眼看懂的前提）</h2>
-<h3 id="31">3.1 建筑与配色：低饱和、强区分、有留白</h3>
+<h2 id="3-3d-空间与视觉规范-学员一眼看懂的前提">3. 3D 空间与视觉规范（学员一眼看懂的前提）</h2>
+<h3 id="3-1-建筑与配色-低饱和-强区分-有留白">3.1 建筑与配色：低饱和、强区分、有留白</h3>
 <ul>
 <li><strong>功能建筑用低饱和同明度不同色相区分</strong>（不刺眼、不抢文字标签）：</li>
 <li>销售/客户中心：低饱和蓝</li>
@@ -196,7 +242,7 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 <li>浅地面上配 <code>renderer.toneMappingExposure≈.84</code>；3D 地面路径线在浅底用高对比纯色（AI 青 <code>#0ea5b7</code> / 传统橙 <code>#e8871e</code>，注意不带 <code>#</code> 拼写错误），数据弧线<strong>去掉 <code>AdditiveBlending</code> 改普通混合</strong>（否则浅底加色发白看不见）。</li>
 <li>32×32 的默认 <code>GridHelper</code> 会超出 32×24 底板边缘，不需要时直接 <code>grid.visible=false</code>。</li>
 </ul>
-<h3 id="32">3.2 建筑间距、道路与楼顶：先防穿模，再去装饰</h3>
+<h3 id="3-2-建筑间距-道路与楼顶-先防穿模-再去装饰">3.2 建筑间距、道路与楼顶：先防穿模，再去装饰</h3>
 <ul>
 <li>建筑群间距建议 <code>SPREAD=1.45</code>，拉开空隙让标签和连线有地方放。</li>
 <li><strong>道路穿楼检查（必做）</strong>：新排建筑或改 <code>SPREAD</code> 后，必须手算每栋楼底座四至坐标与每条道路中心线/宽度的相交关系。本项目曾出现纵向支路 <code>x=0</code> 直接穿过生产中心底座（右缘达 <code>x=1.39</code>），后移到 <code>x=3.45</code>（生产右缘与财务左缘之间）才解决。</li>
@@ -204,14 +250,14 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 <li>视角交互：左键拖动旋转、滚轮缩放、双击复位；右上保留「复位视角」按钮。</li>
 </ul>
 <hr />
-<h2 id="4">4. 标签与引线体系（本项目最核心、最易踩坑的规范）</h2>
-<h3 id="41-dom-3d-sprite">4.1 文字渲染：只用原生 DOM，绝不用 3D 位图 Sprite 写字</h3>
+<h2 id="4-标签与引线体系-本项目最核心-最易踩坑的规范">4. 标签与引线体系（本项目最核心、最易踩坑的规范）</h2>
+<h3 id="4-1-文字渲染-只用原生-dom-绝不用-3d-位图-sprite-写字">4.1 文字渲染：只用原生 DOM，绝不用 3D 位图 Sprite 写字</h3>
 <ul>
 <li>所有建筑名、步骤说明、任务包文字一律用 <strong>浏览器原生 HTML DOM 覆盖层</strong>（放在 <code>#labelLayer</code> 里，通过 <code>project(camera)</code> 投影定位）。</li>
 <li>原因：Canvas Sprite 位图在 3D 缩放时文字发虚、加粗字重 + 半透明边框会出现“又粗又朦胧”的边缘；<strong>不要用 <code>text-shadow</code> 去遮模糊</strong>。</li>
 <li>标签底用近实色深底或高对比实色底，字重适中；<code>.scene-label,.info-label</code> 设 <code>pointer-events:auto;user-select:none</code>。</li>
 </ul>
-<h3 id="42">4.2 三类信息必须“形态 + 颜色 + 引线”三重区分（不能只靠颜色区分）</h3>
+<h3 id="4-2-三类信息必须-形态-颜色-引线-三重区分-不能只靠颜色区分">4.2 三类信息必须“形态 + 颜色 + 引线”三重区分（不能只靠颜色区分）</h3>
 <table>
 <thead>
 <tr>
@@ -246,14 +292,14 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 <li><strong>为什么步骤卡不用四种颜色</strong>：已有 ①②③④ 序号表达顺序，再给四步配四种颜色会和建筑色、任务包金色抢视觉。统一青蓝后层级立刻干净。</li>
 <li><strong>图例必须同步画出相同样式</strong>：右下角放“图例 · 线型区分”，实样画出胶囊虚线空心点、青蓝实线、金色粗线光晕点、地面 3D 路径色带，讲师指着图例就能讲。</li>
 </ul>
-<h3 id="43">4.3 锚点、位置与引线的硬规则</h3>
+<h3 id="4-3-锚点-位置与引线的硬规则">4.3 锚点、位置与引线的硬规则</h3>
 <ol>
 <li><strong>引线端点必须落在楼体/物体本体上</strong>：锚点用挂在建筑 Group 下的 <code>Object3D</code>（如 <code>buildingAnchor</code> 放在楼体中部/顶部附近偏移位置），<strong>严禁取屏幕包围盒边缘乘系数</strong>——在等轴视角下那会落到地面空地，学员会以为指向空地。</li>
 <li><strong>建筑铭牌不压屋顶</strong>：铭牌沿建筑外侧方向扩放（左上的楼往左上扩、右下的楼往右下扩，<code>zoneOffsets</code> 配置方位偏好），用短引线指回楼体，完整露出建筑造型。</li>
 <li><strong>步骤锚点挂对应业务建筑外侧</strong>：如步骤①挂销售中心外侧、②挂生产中心外侧、③挂财务外侧、④挂经营决策中心偏右下；避免步骤④漂到左上角与任务包引线交叉。</li>
 <li><strong>移动物体与说明框分离</strong>：3D 货物/包裹本体沿路线运动，但<strong>任务包文字框固定放在画面安全空槽位</strong>（如左下指定空档 <code>fixedOrderRect</code>），通过亮金引线连向移动货物——绝不让文字框跟着货物上下抖动，也不让它漂进左上标题区。</li>
 </ol>
-<h3 id="44">4.4 自动布局避让 + 手动微调持久化</h3>
+<h3 id="4-4-自动布局避让-手动微调持久化">4.4 自动布局避让 + 手动微调持久化</h3>
 <ul>
 <li><strong>线段相交检测</strong>：写屏幕空间线段相交函数 <code>segIntersect(a,b,c,d)</code>，摆放新步骤卡/任务包时把已放好的引线线段纳入评分，优先选不交叉的槽位。</li>
 <li><strong>重叠惩罚分级</strong>：硬重叠（压 UI、压其他卡片、压铭牌）给极高惩罚（如 <code>500000</code>）；软偏好（靠近路径、不够居中）给较低分。<strong>全画布粗网格兜底搜索只在硬重叠无解（<code>bestPen&gt;=500000</code>）时触发</strong>，并按综合得分择优（不能找到第一个不重叠点就 break——否则标签会被甩到画布顶部/角落）。</li>
@@ -264,8 +310,8 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 <li><strong>动画与布局同步</strong>：低帧率环境（如 SwiftShader 软渲染只有几 fps）下，切场景/切模式时要<strong>同步手动调一次 <code>updateOverlayLabels()</code></strong>，不要只等下一帧 <code>requestAnimationFrame</code>，否则会出现 1 帧标签瞬时差。</li>
 </ul>
 <hr />
-<h2 id="5">5. 页面布局与授课交互规范</h2>
-<h3 id="51">5.1 顶栏：三段式、语义图标、去英文重复</h3>
+<h2 id="5-页面布局与授课交互规范">5. 页面布局与授课交互规范</h2>
+<h3 id="5-1-顶栏-三段式-语义图标-去英文重复">5.1 顶栏：三段式、语义图标、去英文重复</h3>
 <ul>
 <li><strong>左段</strong>：语义图标 + 简短说明文字（如 <code>制造业数字孪生沙盘（AI提效版） · MVP</code>）。</li>
 <li><strong>中段（主标题严格视口居中）</strong>：用 <code>position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)</code> 实现，不受左右两段宽度变化影响。实测校验中心点偏差 ≤2px，且与左右两段矩形间距均 &gt;5px。</li>
@@ -274,13 +320,13 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 <li><strong>去装饰性英文</strong>：<code>ENTERPRISE AI DIGITAL TWIN</code> 这类纯重复中文副标题的英文眉题直接删掉，保留直白中文主副标题。</li>
 <li><strong>不重复“教学模拟”</strong>：教学模拟说明统一放在顶栏一处即可，卡片标题里、效率表副标题里不要再反复写；幕次按钮已经高亮显示第几幕，标题卡里就不要再重复一行“— 第四幕 · 经营反馈”小字。</li>
 </ul>
-<h3 id="52">5.2 左上流程进度与标题区：上下排列，不横排错行</h3>
+<h3 id="5-2-左上流程进度与标题区-上下排列-不横排错行">5.2 左上流程进度与标题区：上下排列，不横排错行</h3>
 <ul>
 <li>左侧放竖排四幕按钮（<code>第一幕 订单进入</code>、<code>第二幕 客户催单</code>、<code>第三幕 跨部门协同</code>、<code>第四幕 经营反馈</code>），每行含状态符（当前 <code>▶</code> 高亮、已走 <code>✓</code>、未走 <code>○</code>）与完整步骤名。</li>
 <li>标题卡（当前主句 + 一句副标题）放在四幕按钮<strong>正下方</strong>（上下分区），<strong>不要左右并排</strong>——否则会出现“第一幕按钮对着小字、第二幕按钮对着大标题、第三幕对着副标题”的横向错行对视。</li>
 <li>左下业务状态胶囊只写当前业务状态短句（如 <code>交付风险已上报管理层</code>），不混写操作说明。</li>
 </ul>
-<h3 id="53">5.3 底部控制栏：紧凑单行，空格键控场</h3>
+<h3 id="5-3-底部控制栏-紧凑单行-空格键控场">5.3 底部控制栏：紧凑单行，空格键控场</h3>
 <ul>
 <li>三列单行布局：<code>传统模式 / AI 赋能模式</code>（左）｜ <strong>进度条</strong>（中，<code>grid-column:2</code>，<code>height:16px</code> 加粗，不单独占一整行浪费纵向空间）｜ <code>倍率低/中/高</code> + <code>继续/暂停</code> + <code>下一步</code> + <code>重播</code>（右）。</li>
 <li><strong>空格键规范</strong>：监听 <code>window.keydown</code>，判断 <code>e.code==='Space'</code>：</li>
@@ -290,7 +336,7 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 <li>调用 <code>e.preventDefault()</code> 并触发 <code>playBtn.click()</code>——这样即使焦点落在「下一步」按钮上按空格，也只切播放/暂停，<strong>不会触发按钮原生空格的 click 去跳阶段</strong>（已专项实测）。</li>
 <li>右栏视图说明提示统一放右上角开关下方（如 <code>画面：拖动旋转 · 滚轮缩放 · 双击复位 ｜ 标签框：可直接拖动调位</code>），保持左下干净。</li>
 </ul>
-<h3 id="54-vs">5.4 流程讲解页 vs 业务场景页：职责分明、不来回乱跳</h3>
+<h3 id="5-4-流程讲解页-vs-业务场景页-职责分明-不来回乱跳">5.4 流程讲解页 vs 业务场景页：职责分明、不来回乱跳</h3>
 <ul>
 <li><strong>流程讲解（<code>story</code>）</strong>：完整自动演示四幕剧本，底部播放控件齐全，左图步骤卡①②③④随幕推进。</li>
 <li><strong>业务场景页（如销售场景 / 生产场景 / 管理场景）</strong>：</li>
@@ -301,7 +347,7 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 <li><strong>效率对比表放对位置</strong>：各场景专属的「传统 vs AI 效率对比」3 行小表放在右侧对应场景详情卡内（一句话导语之后、课堂演示提示词框之前），后面紧挨 <code>复制提示词</code> 与 <code>返回流程讲解</code> 按钮。表项名称统一精简成四字短词、设 <code>nowrap</code> 并实测最大行高不折行（避免孤字断行），表格列宽参考 <code>27% / 37% / 36%</code>。</li>
 <li><strong>课堂提示词</strong>：提供 <code>复制提示词</code> 按钮（<code>navigator.clipboard.writeText</code>，file:// 受限时降级 textarea copy），方便讲师直接复制到豆包/WorkBuddy 做现场实操演示。注意区分豆包与 WorkBuddy 的能力边界。</li>
 </ul>
-<h3 id="55">5.5 右侧面板折叠与宽度拖拽</h3>
+<h3 id="5-5-右侧面板折叠与宽度拖拽">5.5 右侧面板折叠与宽度拖拽</h3>
 <ul>
 <li><strong>一键折叠</strong>：右栏顶部放「收起面板 ▸」，点击后整个右栏（含顶部四个场景 tab 和详情卡）完全隐藏（<code>display:none</code>），舞台铺满全宽；<strong>正交相机下仅舞台变宽不会让模型像素变大</strong>，所以折叠时要同步给相机 zoom 乘一个放大系数（如 <code>1.12</code>）让 3D 图形真的变大，并在重开面板时还原。</li>
 <li><strong>展开入口</strong>：折叠后显示悬浮「◀ 展开面板」按钮，放在右上标签开关组<strong>正下方</strong>（如 <code>top:174px;right:20px</code>），<strong>必须实测与开关组零重叠</strong>。</li>
@@ -309,8 +355,8 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 <li><strong>实时适配画布</strong>：给 <code>stage</code> 挂节流后的 <code>ResizeObserver</code>（<code>requestAnimationFrame</code> 合并）调用 <code>resize()</code> 与 <code>updateCamera()</code>，保证拖拽分隔条和折叠展开时 Three.js 画布尺寸、相机宽高比实时同步不拉伸。</li>
 </ul>
 <hr />
-<h2 id="6-web-audio">6. Web Audio 音效与背景音乐规范（课堂可控第一）</h2>
-<h3 id="61">6.1 双轨分离、默认策略</h3>
+<h2 id="6-web-audio-音效与背景音乐规范-课堂可控第一">6. Web Audio 音效与背景音乐规范（课堂可控第一）</h2>
+<h3 id="6-1-双轨分离-默认策略">6.1 双轨分离、默认策略</h3>
 <ul>
 <li>使用两个独立 <code>AudioContext</code> 与两套状态，<strong>互不绑架</strong>：</li>
 <li><strong>提示音轨</strong>（步骤音 + 风险持续提醒音）：独立开关「提示音：开/关」，<strong>默认开启</strong>。用户首次在页面任意位置点击/按键时解锁 <code>AudioContext</code>（满足浏览器自动播放策略）。不需要开背景音乐也能听到风险提醒。</li>
@@ -318,7 +364,7 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 <li><strong>零外部音频文件</strong>：全部用 Web Audio API 合成（正弦波/三角波 + <code>BiquadFilter</code> 低通滤波 + 音量包络 <code>linearRamp/exponentialRamp</code>），保证单文件断网可用、无版权风险。</li>
 <li>避免在极短时间内重复开关导致 context 泄漏：关闭时清除定时器并 <code>ctx.close().catch(()=&gt;{})</code>；暂停用 <code>ctx.suspend()</code>，恢复用 <code>ctx.resume()</code>。</li>
 </ul>
-<h3 id="62">6.2 五条提示音规则（用户验收通过的定稿逻辑）</h3>
+<h3 id="6-2-五条提示音规则-用户验收通过的定稿逻辑">6.2 五条提示音规则（用户验收通过的定稿逻辑）</h3>
 <ol>
 <li><strong>步骤提示音</strong>：传统模式和 AI 赋能模式下，第一至第四幕每进入一个新步骤都播一声柔和短音（两音阶正弦铃声，如 <code>440Hz → 587.33Hz</code>），<strong>两种模式音色一致</strong>。</li>
 <li><strong>防多发</strong>：像 <code>jumpStage</code> 内部调 <code>showStory()</code> 再调 <code>updateStory</code> 会在同一帧触发多次 <code>updateStory</code>，必须加 <strong>60ms 防抖合并</strong>（清掉前一个待发 timer 再排新的），保证一次进入只响一声。</li>
@@ -328,8 +374,8 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 <li><strong>测试钩子</strong>：暴露 <code>window.__sfxState</code> 与 <code>window.__bgmState</code>（返回 <code>ctx.state</code>、<code>chimes</code> 计数、<code>riskLoop</code> 布尔、<code>paused</code> 布尔等），方便自动化测试精确断言“响了几声、循环音是否在、上下文是否 suspended”。</li>
 </ol>
 <hr />
-<h2 id="7">7. 测试验证规范（不过测试不发布）</h2>
-<h3 id="71-3d">7.1 正确的浏览器环境（3D 页面专用）</h3>
+<h2 id="7-测试验证规范-不过测试不发布">7. 测试验证规范（不过测试不发布）</h2>
+<h3 id="7-1-正确的浏览器环境-3d-页面专用">7.1 正确的浏览器环境（3D 页面专用）</h3>
 <ul>
 <li><strong>不要用技能自带 <code>shot.py</code> 验证 3D 页面</strong>：它默认 <code>--disable-gpu</code> 会让 <code>THREE.WebGLRenderer</code> 报 <code>Could not create a WebGL context</code>。</li>
 <li>用 <strong>Python Playwright + 系统 Chromium + SwiftShader 软件渲染</strong>：
@@ -350,7 +396,7 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
       pg.wait_for_function("getComputedStyle(document.querySelector('#loader')).opacity==='0'", timeout=15000)</code></li>
 <li><strong>注意 SwiftShader 帧率极低</strong>：改了依赖动画帧更新的状态（如 <code>risk.visible</code>、Three.js 投影坐标）后，不能盲等 50ms 就断言——要用 <code>pg.wait_for_function(...)</code> 等待真实状态到位（如 <code>timeout=4000~5000</code>），防止“测试环境低帧率”误判为功能 bug。</li>
 </ul>
-<h4 id="72-5">7.2 发行前必跑的 5 组自动化检查</h4>
+<h4 id="7-2-发行前必跑的-5-组自动化检查">7.2 发行前必跑的 5 组自动化检查</h4>
 <ol>
 <li><strong>语法与运行健康</strong>：<code>node --check</code> 抽出的业务 JS 通过；Playwright 全程 <code>pageerror</code> 列表为空 <code>[]</code>。</li>
 <li><strong>离线自包含</strong>：<code>context(offline=True)</code> 下从 <code>file://</code> 打开完全正常（无外部网络请求依赖）。</li>
@@ -363,7 +409,7 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 <li><strong>截图人工目检</strong>：至少看 2～3 张关键状态截图，检查：图标是否残留旧元素、文字是否有孤字换行、连线是否交叉压字、新按钮位置是否顺手、图例是否对得上。脚本断言过了也要过一遍眼睛。</li>
 </ol>
 <hr />
-<h3 id="73-loop">7.3 案例测试与用户角色测试强制 Loop（V1.0.2 新增，全局记忆同步）</h3>
+<h3 id="7-3-案例测试与用户角色测试强制-loop-v1-0-2-新增-全局记忆同步">7.3 案例测试与用户角色测试强制 Loop（V1.0.2 新增，全局记忆同步）</h3>
 <ol>
 <li><strong>先设计、再测试</strong>：编码前先写测试方案（如 <code>tests/test-plan.md</code>），明确至少三类用户角色（如学员、授课讲师、乱序边界操作者），为每个角色写出真实场景、操作步骤与预期结果。</li>
 <li><strong>不只测“不报错/不重叠”</strong>：必须包含案例测试（角色语义、权限、几何造型、流程汇聚关系、进度终值、音效、持久化）与用户角色流程测试（从学员/讲师视角完整走通业务认知链路，外加乱序点击、连切模式、跳步等异常边界）。</li>
@@ -371,16 +417,16 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 <li><strong>交付必须附测试报告</strong>：交付成果时一并提交正式测试报告（角色与用例、跑了哪几轮 Loop、每轮发现了什么问题、根因、修复措施、最终通过率与复现命令、截图清单），并在交付说明中明确给出测试结论。</li>
 <li><strong>修改后留存证据</strong>：测试截图存入项目 <code>tests/screenshots/</code>，机器可读结果存入 <code>tests/test-results.json</code>，随版本一起提交 Git。</li>
 </ol>
-<h3 id="74-multi-agent">7.4 多 Agent 双模式角色造型与汇聚语义（V1.0.2 新增）</h3>
+<h3 id="7-4-多-agent-双模式角色造型与汇聚语义-v1-0-2-新增">7.4 多 Agent 双模式角色造型与汇聚语义（V1.0.2 新增）</h3>
 <ul>
 <li><strong>传统模式</strong>用立体人像（头、发、西装、白衬衫、腿、手臂）+ 人工称谓（如销售专员、经营主管），禁止出现 Agent 或点开 Agent 详情；<strong>AI 模式</strong>用立体机器人（方头、面罩双目、天线、胸口核心）+ Agent 称谓，才可点击查看诊断卡。两类造型均不带圆形底座。</li>
-<li><strong>中央统一数据载体双模式一致</strong>：传统与 AI 都显示同一个简洁立体半球，球外不再套圆环或多余圆圈。</li>
+<li><strong>中央统一数据载体双模式一致</strong>：传统与 AI 都显示<strong>同一个简洁立体半球（颜色、半径完全一致）</strong>，球外不套圆环，<strong>半球下方的扁平圆形桌面/圆柱底座直接删除、不外露</strong>（半球半径约 1.85，直接汇聚各角色连线）。</li>
 <li><strong>传统人工对齐也要向半球汇聚</strong>：按每一步真实业务把需要对齐的专员与经营主管连线到中央半球（如体检拉异常部门、交叉核实拉相关部门、归因拉供应链生产财务、落地六方拉齐），未参与角色不连线；传统用暖琥珀线/慢速光点表示人工汇报，AI 用青色线/光点表示数据实时汇聚，图例线色同步变化并写明承载内容。</li>
 <li><strong>四步进度条必须闭环</strong>：第 1～4 步依次为 25%、50%、75%、100%，四步演示结束停留在 100%，禁止永远停在 87.5% 缺口。</li>
 </ul>
 <hr />
-<h2 id="8-doubao-html-present_files">8. 发布与交付规范（doubao-html + present_files）</h2>
-<h3 id="81">8.1 覆盖发布同一在线应用</h3>
+<h2 id="8-发布与交付规范-doubao-html-present_files">8. 发布与交付规范（doubao-html + present_files）</h2>
+<h3 id="8-1-覆盖发布同一在线应用">8.1 覆盖发布同一在线应用</h3>
 <ul>
 <li>复用同一个 <code>app_id</code> 发布，固定在线链接不变，学员/讲师收藏一次即可。</li>
 <li>发布前<strong>先重读</strong> <code>html</code> 技能的 <code>SKILL.md</code>（避免凭记忆写错参数）。</li>
@@ -395,7 +441,7 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
   # 直到 status == "finished"</code></li>
 <li><strong>发布完成后禁止再去 curl 或开浏览器访问线上 URL 自检</strong>（缺用户登录态会看到登录页导致误判失败）。</li>
 </ul>
-<h3 id="82">8.2 交付给用户</h3>
+<h3 id="8-2-交付给用户">8.2 交付给用户</h3>
 <ul>
 <li>用户同时要在线预览与离线备份时，一次 <code>present_files</code> 同时传入：</li>
 <li><code>{"source": "online_url", "name": "项目名 vX.Y.Z（在线预览）"}</code></li>
@@ -405,7 +451,7 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 <li>本地文件落盘路径清楚说明，交付物给可点击卡片或明确绝对路径，禁止只说“做好了”。</li>
 </ul>
 <hr />
-<h2 id="9">9. 常见坑与排障速查表</h2>
+<h2 id="9-常见坑与排障速查表">9. 常见坑与排障速查表</h2>
 <table>
 <thead>
 <tr>
@@ -488,7 +534,7 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 </tbody>
 </table>
 <hr />
-<h2 id="10">10. 调试与测试接口约定（建议新项目保留）</h2>
+<h2 id="10-调试与测试接口约定-建议新项目保留">10. 调试与测试接口约定（建议新项目保留）</h2>
 <p>在主 <code>&lt;script&gt;</code> 闭包末尾暴露只读状态与关键动作，方便 Playwright 自动化验收：</p>
 <pre><code class="language-js">window.__mvp = {
   get mode(){return mode}, get progress(){return progress},
@@ -503,7 +549,7 @@ window.__bgmState = ()=&gt;({ on:bgmOn, ctxState:bgmCtx?bgmCtx.state:null, step:
 </code></pre>
 <p>同时建议给场景中的关键组对象打标记（如 <code>o.userData.labelId='zone-risk'</code>），方便测试脚本从 <code>scene</code> 树里定位对象与父级 <code>Group</code> 的 <code>.visible</code> 状态。</p>
 <hr />
-<h2 id="a-prompt">附录 A：新项目一键启动 Prompt 模板（可直接复制改括号）</h2>
+<h2 id="附录-a-新项目一键启动-prompt-模板-可直接复制改括号">附录 A：新项目一键启动 Prompt 模板（可直接复制改括号）</h2>
 <blockquote>
 <p>我要做一个面向【目标学员/企业行业】的 3D 数字孪生教学沙盘网页，主题是【一句话业务主题】，唯一核心是让学员看懂【核心认知结论】。
 请严格按《3D 数字孪生沙盘创作 SOP 与规范（V1.0）》执行，技术要求如下：
@@ -514,8 +560,7 @@ window.__bgmState = ()=&gt;({ on:bgmOn, ctxState:bgmCtx?bgmCtx.state:null, step:
 5. 音效按 SOP 五条定稿规则（提示音与背景音乐独立开关，提示音默认开、背景乐默认关；双模式四步单发提示音、四 tab 静音、风险文字与红圈同在才持续柔和呼吸提醒、暂停全停继续恢复），全部用 Web Audio API 合成。
 6. 流程纪律：先确认唯一核心、成功标准、不做清单、带数字的停止线；先出 1 个视觉小样 HTML 让我确认空间与配色方向，确认后再分批开发正式交互，单点返工不超过 2 轮。
 7. 每次交付前必须完成：业务 JS <code>node --check</code> 通过、Playwright（Chromium SwiftShader 参数）离线测试 0 <code>pageerror</code>、3 种分辨率全状态标签/UI 0 重叠（含所有新增悬浮按钮）、关键交互实测与代表截图目检；通过后 Git 提交打 tag 推送 GitHub，并用 <code>lark-cli apps +deploy</code> 覆盖发布在线应用、轮询到 <code>finished</code> 后用 <code>present_files</code> 交付在线卡片和带版本号的离线 HTML（正文不贴链接）。</p>
-</blockquote></main>
-</div>
+</blockquote></div>
 <script>
 const links=[...document.querySelectorAll('#tocNav a')];
 const map=new Map(links.map(a=>[a.dataset.target,a]));
