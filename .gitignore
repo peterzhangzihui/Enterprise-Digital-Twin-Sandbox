@@ -2,3 +2,4 @@
 *.zip
 .DS_Store
 node_modules/
+/option2-multi-agent/  # 选项二已迁移到独立 Git 仓库，本地目录保留
