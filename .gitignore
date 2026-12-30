@@ -4,3 +4,4 @@
 node_modules/
 # 选项二已迁移到独立 Git 仓库，本地目录保留
 /option2-multi-agent/
+__pycache__/
