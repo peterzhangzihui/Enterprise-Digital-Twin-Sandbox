@@ -74,6 +74,36 @@ body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle 
 body.in-scene .timeline-wrap,body.in-scene .speed-switch,body.in-scene #playBtn,body.in-scene #nextBtn,body.in-scene #replayBtn{display:none}
 body.in-scene .controls{grid-template-columns:auto 1fr;gap:24px}
 body.in-scene .scene-bottom-hint{display:block}
+
+/* v0.6.0 */
+.stage-step{font-size:12.5px;padding:4px 11px;gap:7px}
+.stage-step i{width:13px}
+#leaderSvg line{filter:drop-shadow(0 0 1px rgba(0,0,0,.55))}
+#app{grid-template-rows:76px minmax(0,1fr) 96px}
+.controls{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:20px;row-gap:10px;align-items:center;padding:11px 22px}
+.timeline-wrap{grid-column:1/-1;grid-row:1;display:block;width:100%}
+.timeline{width:100%;height:14px;cursor:pointer}
+.mode-switch{grid-column:1;grid-row:2}
+.play-actions{grid-column:2;grid-row:2;justify-self:end}
+.scene-eff-bar{display:none}
+body.in-scene .controls{grid-template-columns:auto auto;grid-template-rows:1fr;column-gap:24px;padding:9px 22px}
+body.in-scene .scene-bottom-hint{display:none}
+body.in-scene .scene-eff-bar{display:flex;align-items:center;gap:12px}
+.sef-head{display:flex;flex-direction:column;gap:4px;white-space:nowrap}
+.sef-head b{font-size:12.5px;color:#e3f1f8;font-weight:600}
+.sef-head span{font-size:10.5px;color:#7f9aae}
+.sef-grid{display:grid;grid-template-columns:118px 156px 156px;border:1px solid rgba(144,183,217,.2);border-radius:8px;overflow:hidden;font-size:11px}
+.sef-grid .sef-c{padding:1.5px 8px;line-height:1.25;border-bottom:1px solid rgba(144,183,217,.12);color:#c4d6e2;white-space:nowrap}
+.sef-grid .sef-c.h{font-size:10px;color:#8ea8ba;background:rgba(255,255,255,.04)}
+.sef-grid .sef-c:nth-last-child(-n+3){border-bottom:0}
+.sef-grid .ct-t.hl{color:#ffd89a;background:rgba(255,180,84,.16);font-weight:600}
+.sef-grid .ct-a.hl{color:#cafff8;background:rgba(69,230,223,.16);font-weight:600}
+
+.scene-top{background:rgba(6,16,27,.84);border:1px solid rgba(144,183,217,.2);border-radius:11px;padding:10px 14px;max-width:410px}
+.scene-title{font-size:25px}
+body.in-scene .controls{grid-template-columns:auto 1fr;grid-template-rows:1fr;column-gap:24px;padding:9px 22px}
+body.in-scene .mode-switch{grid-column:1;grid-row:1;align-self:center;justify-self:start}
+body.in-scene .scene-eff-bar{grid-column:2;grid-row:1;justify-self:start}
 </style>
 </head>
 <body>
@@ -88,11 +118,11 @@ body.in-scene .scene-bottom-hint{display:block}
     <svg id="leaderSvg" aria-hidden="true"></svg>
     <div id="labelLayer" aria-hidden="true"></div>
     <div class="scene-vignette"></div>
-    <div class="step-rail" id="stepRail" data-mode="traditional" aria-label="四幕进度"><button class="stage-step current" data-stage="0"><i>▶</i><span>第一幕</span></button><button class="stage-step todo" data-stage="1"><i>○</i><span>第二幕</span></button><button class="stage-step todo" data-stage="2"><i>○</i><span>第三幕</span></button><button class="stage-step todo" data-stage="3"><i>○</i><span>第四幕</span></button></div>
+    <div class="step-rail" id="stepRail" data-mode="traditional" aria-label="四幕进度"><button class="stage-step current" data-stage="0" title="跳转到第一幕 · 订单进入"><i>▶</i><span>第一幕 订单进入</span></button><button class="stage-step todo" data-stage="1" title="跳转到第二幕 · 客户催单"><i>○</i><span>第二幕 客户催单</span></button><button class="stage-step todo" data-stage="2" title="跳转到第三幕 · 跨部门协同"><i>○</i><span>第三幕 跨部门协同</span></button><button class="stage-step todo" data-stage="3" title="跳转到第四幕 · 经营反馈"><i>○</i><span>第四幕 经营反馈</span></button></div>
     <div class="scene-top"><div class="chapter" id="chapter">第一幕 · 订单进入</div><div class="scene-title" id="sceneTitle">一张订单，牵动整座企业</div><div class="scene-sub" id="sceneSub">500 台设备 · 10 个工作日交付</div></div>
     <div class="order-float"><i class="order-dot" id="orderDot"></i><div><b id="orderStatus">订单 SO-2026-0500 已进入销售中心</b></div></div>
     <div class="view-toggles"><div class="vt-row"><button class="vt-btn" id="toggleZoneBtn" aria-pressed="true">建筑名称：开</button><button class="vt-btn" id="toggleStepBtn" aria-pressed="true">步骤说明：开</button><button class="vt-btn" id="resetLabelsBtn" title="清除所有手动拖动的位置，恢复默认布局">复位标签</button></div><div class="vt-hint">画面：拖动旋转 · 滚轮缩放 · 双击复位 ｜ 标签框：可直接拖动调位</div></div>
-    <div class="flow-legend" id="flowLegend"><b>图例 · 四类线区分</b><span><svg class="lg-ic" width="26" height="10"><line x1="1" y1="5" x2="18" y2="5" stroke="#8aa4b8" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="22" cy="5" r="3" fill="#0a1a29" stroke="#8aa4b8" stroke-width="1.3"/></svg><span>建筑铭牌引线（灰蓝细虚线·空心点）</span></span><span><svg class="lg-ic" width="26" height="10"><line x1="1" y1="5" x2="18" y2="5" stroke="#78f1bd" stroke-width="1.8"/><circle cx="22" cy="5" r="3" fill="#78f1bd"/></svg><span>步骤卡连线（①青②金③紫④绿实线）</span></span><span><svg class="lg-ic" width="26" height="12"><line x1="1" y1="6" x2="17" y2="6" stroke="#ffbf5e" stroke-width="2.8"/><circle cx="22" cy="6" r="5" fill="none" stroke="#ffbf5e" stroke-opacity=".45"/><circle cx="22" cy="6" r="3" fill="#ffbf5e"/></svg><span>任务包连线（亮金粗实线·光晕点）</span></span><span><svg class="lg-ic" width="26" height="10"><line x1="1" y1="5" x2="25" y2="5" stroke="#ffa34b" stroke-width="4" stroke-linecap="round" id="legendGroundIcon"/></svg><span id="legendFlow">地面路径（3D 订单流·传统橙）</span></span><span id="legendDataLine" style="display:none"><i class="legend-line" style="background:#45e6df;display:inline-block"></i><span>空中弧线：业务数据流</span></span></div>
+    <div class="flow-legend" id="flowLegend"><b>图例 · 四类线区分</b><span><svg class="lg-ic" width="26" height="10"><line x1="1" y1="5" x2="18" y2="5" stroke="#8aa4b8" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="22" cy="5" r="3" fill="#0a1a29" stroke="#8aa4b8" stroke-width="1.3"/></svg><span>建筑铭牌引线（灰蓝细虚线·空心点）</span></span><span><svg class="lg-ic" width="26" height="10"><line x1="1" y1="5" x2="18" y2="5" stroke="#2bb5f5" stroke-width="1.8"/><circle cx="22" cy="5" r="3" fill="#2bb5f5"/></svg><span>步骤卡连线（统一青蓝实线，与卡片同色）</span></span><span><svg class="lg-ic" width="26" height="12"><line x1="1" y1="6" x2="17" y2="6" stroke="#ffbf5e" stroke-width="2.8"/><circle cx="22" cy="6" r="5" fill="none" stroke="#ffbf5e" stroke-opacity=".45"/><circle cx="22" cy="6" r="3" fill="#ffbf5e"/></svg><span>任务包连线（亮金粗实线·光晕点）</span></span><span><svg class="lg-ic" width="26" height="10"><line x1="1" y1="5" x2="25" y2="5" stroke="#ffa34b" stroke-width="4" stroke-linecap="round" id="legendGroundIcon"/></svg><span id="legendFlow">地面路径（3D 订单流·传统橙）</span></span><span id="legendDataLine" style="display:none"><i class="legend-line" style="background:#45e6df;display:inline-block"></i><span>空中弧线：业务数据流</span></span></div>
     <div class="scene-flow-bar" id="sceneFlowBar" style="display:none">
       <div class="sfb-card c1"><h4>① 输入材料</h4><ul id="sfbInput"></ul></div>
       <div class="sfb-card c2"><h4 id="sfbTitle2">② AI 产出</h4><ul id="sfbOutput"></ul></div>
@@ -119,8 +149,8 @@ body.in-scene .scene-bottom-hint{display:block}
 </main>
 <footer class="controls">
   <div class="mode-switch"><button class="mode-btn active" data-mode="traditional" id="traditionalBtn">传统模式</button><button class="mode-btn" data-mode="ai" id="aiBtn">AI 赋能模式</button></div>
-  <div class="timeline-wrap"><div class="timeline" id="timelineBar" title="点击进度条跳转到对应阶段"><div class="timeline-fill" id="timelineFill"></div></div></div><div class="scene-bottom-hint">当前为「业务场景」视图：左图与下方三步卡直接展示该场景，无流程播放进度。点左下「传统 / AI」可原地对比；点右上「流程讲解」或「返回流程讲解」回到四幕故事。</div>
-  <div class="play-actions"><div class="speed-switch" role="group" aria-label="播放倍率"><span class="speed-label">倍率</span><button class="speed-btn" data-rate="0.5" title="低倍率 0.5x（慢速）">低</button><button class="speed-btn active" data-rate="1" title="中倍率 1x（正常速度）">中</button><button class="speed-btn" data-rate="2" title="高倍率 2x（快速）">高</button></div><button class="play-btn" id="playBtn">▶ 自动演示</button><button class="icon-btn" id="nextBtn">下一步</button><button class="icon-btn" id="replayBtn">↻ 重播</button></div>
+  <div class="timeline-wrap"><div class="timeline" id="timelineBar" title="点击进度条跳转到对应阶段"><div class="timeline-fill" id="timelineFill"></div></div></div><div class="scene-eff-bar" id="sceneEffBar"><div class="sef-head"><b>本场景效率对比</b><span>教学模拟估算 · 点左下切换高亮</span></div><div class="sef-grid" id="sefGrid"></div></div>
+  <div class="play-actions"><div class="speed-switch" role="group" aria-label="播放倍率"><span class="speed-label">倍率</span><button class="speed-btn" data-rate="0.5" title="低倍率 0.5x（慢速）">低</button><button class="speed-btn active" data-rate="1" title="中倍率 1x（正常速度）">中</button><button class="speed-btn" data-rate="2" title="高倍率 2x（快速）">高</button></div><button class="play-btn" id="playBtn" title="继续 / 暂停（键盘空格键控制）">▶ 自动演示</button><button class="icon-btn" id="nextBtn">下一步</button><button class="icon-btn" id="replayBtn">↻ 重播</button></div>
 </footer>
 </div>
 <script>
@@ -150,16 +180,16 @@ updateCamera();
 scene.add(new T.HemisphereLight(0xc3e5ff,0x193447,2.4));scene.add(new T.AmbientLight(0x9ac6df,1.25));const sun=new T.DirectionalLight(0xe4f4ff,3.5);sun.position.set(-8,18,10);sun.castShadow=!lowPower;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-15;sun.shadow.camera.right=15;sun.shadow.camera.top=15;sun.shadow.camera.bottom=-15;scene.add(sun);
 const cyanLight=new T.PointLight(0x35e6db,16,18,2);cyanLight.position.set(0,6,1);scene.add(cyanLight);
 const world=new T.Group();world.rotation.y=-.08;scene.add(world);
-const mats={ground:new T.MeshStandardMaterial({color:0x142c3d,roughness:.92,metalness:.08}),road:new T.MeshStandardMaterial({color:0x294353,roughness:.82}),wall:new T.MeshStandardMaterial({color:0x526d7e,roughness:.55,metalness:.3}),dark:new T.MeshStandardMaterial({color:0x2a4355,roughness:.5,metalness:.55}),glass:new T.MeshStandardMaterial({color:0x39768d,emissive:0x0d3a4a,emissiveIntensity:.65,roughness:.22,metalness:.65}),white:new T.MeshStandardMaterial({color:0xb9cbd4,roughness:.52,metalness:.3}),amber:new T.MeshStandardMaterial({color:0xffa54a,emissive:0xa1440c,emissiveIntensity:1.4}),cyan:new T.MeshStandardMaterial({color:0x47e6dd,emissive:0x12a99f,emissiveIntensity:1.6}),red:new T.MeshStandardMaterial({color:0xff555e,emissive:0xc4142d,emissiveIntensity:1.8})};
+const mats={ground:new T.MeshStandardMaterial({color:0xcbd3da,roughness:.94,metalness:.04}),road:new T.MeshStandardMaterial({color:0x4b5d6d,roughness:.85}),lane:new T.MeshStandardMaterial({color:0xf4f7fa,roughness:.6}),wall:new T.MeshStandardMaterial({color:0x526d7e,roughness:.55,metalness:.3}),dark:new T.MeshStandardMaterial({color:0x2a4355,roughness:.5,metalness:.55}),glass:new T.MeshStandardMaterial({color:0x39768d,emissive:0x0d3a4a,emissiveIntensity:.65,roughness:.22,metalness:.65}),white:new T.MeshStandardMaterial({color:0xb9cbd4,roughness:.52,metalness:.3}),amber:new T.MeshStandardMaterial({color:0xffa54a,emissive:0xa1440c,emissiveIntensity:1.4}),cyan:new T.MeshStandardMaterial({color:0x47e6dd,emissive:0x12a99f,emissiveIntensity:1.6}),red:new T.MeshStandardMaterial({color:0xff555e,emissive:0xc4142d,emissiveIntensity:1.8})};
 function mesh(geo,mat,x=0,y=0,z=0,parent=world){const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
 function box(w,h,d,mat,x,y,z,parent){return mesh(new T.BoxGeometry(w,h,d),mat,x,y,z,parent)}
 function cyl(rt,rb,h,mat,x,y,z,parent,seg=16){return mesh(new T.CylinderGeometry(rt,rb,h,seg),mat,x,y,z,parent)}
-const SPREAD=1.45;const ground=box(32,.35,24,mats.ground,0,-.25,0);ground.receiveShadow=true;
-const grid=new T.GridHelper(32,32,0x214457,0x152b3b);grid.position.y=-.065;grid.material.transparent=true;grid.material.opacity=.38;world.add(grid);
+const SPREAD=1.45;const ground=box(32,.35,24,mats.ground,0,-.25,0);ground.receiveShadow=true;box(32.6,.36,24.6,mats.dark,0,-.5,0);renderer.toneMappingExposure=.84;
+const grid=new T.GridHelper(32,32,0x8d9ca8,0xaab6c0);grid.position.y=-.064;grid.material.transparent=true;grid.material.opacity=.28;grid.visible=false;
 // Roads and lane markings
-box(28,.08,1.25,mats.road,0,0,1);box(1.25,.08,17,mats.road,0,0,-.3);
-for(let x=-13;x<=13;x+=1.4)box(.72,.015,.035,mats.white,x,.055,1);
-for(let z=-8;z<=8;z+=1.4)box(.035,.015,.65,mats.white,0,.055,z);
+box(28,.08,1.25,mats.road,0,0,1);box(1.25,.08,17,mats.road,3.45,0,-.3);
+for(let x=-13;x<=13;x+=1.4)box(.72,.015,.035,mats.lane,x,.055,1);
+for(let z=-8;z<=8;z+=1.4)box(.035,.015,.65,mats.lane,3.45,.055,z);
 let showZoneLabels=true,showStepLabels=true,speedRate=1,animTime=0,lastTick=performance.now();
 const labelLayer=$('labelLayer'),leaderSvg=$('leaderSvg'),overlayLabels=[],overlayVec=new T.Vector3(),targetVec=new T.Vector3(),centerVec=new T.Vector3(),svgNS='http://www.w3.org/2000/svg';
 const LABEL_POS_KEY='mvp-label-pos-v1';let savedLabelPos={};try{savedLabelPos=JSON.parse(localStorage.getItem(LABEL_POS_KEY)||'{}')||{}}catch(e){savedLabelPos={}}
@@ -188,28 +218,31 @@ function updateOverlayLabels(){const w=stage.clientWidth,h=stage.clientHeight,sr
  centerVec.set(0,1,0).project(camera);const ccx=centerVec.x*.5*w+w*.5,ccy=-centerVec.y*.5*h+h*.5;
  const rankOf=o=>o.anchor.userData.isOrderTag?0:(o.kind==='zone'?1:2);
  const ordered=[...overlayLabels].sort((a,b)=>rankOf(a)-rankOf(b)),placed=[],placedSegs=[],visibleItems=[];
- const fixedOrderRect={x:Math.round(w*0.205),y:Math.min(Math.round(h*0.70),h-150),w:258,h:56};
+ const sfbEl=document.querySelector('.scene-flow-bar'),sfbTop=sfbEl&&getComputedStyle(sfbEl).display!=='none'?(sfbEl.getBoundingClientRect().top-sr.top):0;const fixedOrderRect={x:Math.round(w*0.205),y:Math.min(Math.round(h*0.70),h-150),w:258,h:56};
  for(const item of ordered){const {anchor,el}=item;let vis=isSceneVisible(anchor);if(anchor.userData.isBuildingLabel&&!showZoneLabels)vis=false;if(anchor.userData.isStepTag&&!showStepLabels)vis=false;if(!vis){el.style.display='none';if(anchor.userData.leader){anchor.userData.leader.line.style.display='none';anchor.userData.leader.dot.style.display='none';if(anchor.userData.leader.ring)anchor.userData.leader.ring.style.display='none'}continue}
   if(anchor.userData.posLoaded===undefined){anchor.userData.posLoaded=true;if(anchor.userData.labelId&&savedLabelPos[anchor.userData.labelId])anchor.userData.pinnedPos=savedLabelPos[anchor.userData.labelId]}
   el.style.display=item.kind==='info'?'block':'flex';const cr=el.getBoundingClientRect(),bw=cr.width||120,bh=cr.height||32;let tx,ty,prefCx,prefCy;
   [tx,ty]=leaderAnchorPoint(item,buildingMap,targetVec);
   let rect=null;
   if(anchor.userData.pinnedPos){const x=Math.max(0,Math.min(w-bw,anchor.userData.pinnedPos.nx*w)),y=Math.max(0,Math.min(h-bh,anchor.userData.pinnedPos.ny*h));rect={x,y,w:bw,h:bh}}
-  else if(anchor.userData.isOrderTag){rect={x:fixedOrderRect.x,y:fixedOrderRect.y,w:bw,h:bh}}
-  else{
+  else if(anchor.userData.isOrderTag){const oy=sfbTop>0?Math.min(fixedOrderRect.y,Math.max(150,Math.round(sfbTop-bh-18))):fixedOrderRect.y;const r={x:fixedOrderRect.x,y:oy,w:bw,h:bh};const clash=uiRects.some(u=>rectOverlapArea(r,u)>0);if(!clash)rect=r}
+  if(!rect){
    if(item.kind==='zone'){const bb=buildingMap.get(anchor.userData.buildingRef);if(bb){const bcx=bb.x+bb.w/2,bcy=bb.y+bb.h/2;let [dx,dy]=anchor.userData.zoneDir||[bcx-ccx,bcy-ccy];const dl=Math.hypot(dx,dy)||1;dx/=dl;dy/=dl;const hx=bw*.5+bb.w*.5+30,hy=bh*.5+bb.h*.5+26,txd=Math.abs(dx)>1e-3?hx/Math.abs(dx):1e6,tyd=Math.abs(dy)>1e-3?hy/Math.abs(dy):1e6,L=Math.min(txd,tyd);prefCx=bcx+dx*(L+6);prefCy=bcy+dy*(L+6)}else{prefCx=tx;prefCy=ty-bh*.5-24}}else{let [dx,dy]=anchor.userData.prefDir||[1,0];const len=Math.hypot(dx,dy)||1;dx/=len;dy/=len;prefCx=tx+dx*(bw*.5+56);prefCy=ty+dy*(bh*.5+46)}
-   const candidates=item.kind==='zone'?zoneOffsets:layoutOffsets;let best=null,bestScore=Infinity;
-   for(const [ox,oy] of candidates){const x=Math.max(10,Math.min(w-bw-10,prefCx-bw*.5+ox)),y=Math.max(10,Math.min(h-bh-10,prefCy-bh*.5+oy)),r={x,y,w:bw,h:bh};let penalty=0;
-    const rr={x:x-6,y:y-6,w:bw+12,h:bh+12};for(const p of placed){const a=rectOverlapArea(rr,p);if(a)penalty+=500000+a*100}
+   const evalC=(x,y)=>{x=Math.max(8,Math.min(w-bw-8,x));y=Math.max(8,Math.min(h-bh-8,y));const r={x,y,w:bw,h:bh};let penalty=0;const rr={x:x-4,y:y-4,w:bw+8,h:bh+8};
+    for(const p of placed){const a=rectOverlapArea(rr,p);if(a)penalty+=500000+a*100}
     for(const u of uiRects){const a=rectOverlapArea(r,u);if(a)penalty+=500000+a*100}
     for(const b of buildingRects){const a=rectOverlapArea(r,b);if(a)penalty+=item.kind==='zone'?(120000+a*40):a*10}
     for(const p of linePoints){if(p[0]>x-5&&p[0]<x+bw+5&&p[1]>y-5&&p[1]<y+bh+5)penalty+=item.kind==='zone'?3500:9000}
     const lx=Math.max(x,Math.min(x+bw,tx)),ly=Math.max(y,Math.min(y+bh,ty));
     for(const sg of placedSegs){if(segIntersect(lx,ly,tx,ty,sg.x1,sg.y1,sg.x2,sg.y2))penalty+=item.kind==='zone'?15000:120000}
     for(let k=2;k<16;k++){const px=lx+(tx-lx)*k/16,py=ly+(ty-ly)*k/16;for(const b of buildingRects){if(px>b.x+3&&px<b.x+b.w-3&&py>b.y+3&&py<b.y+b.h-3){penalty+=item.kind==='zone'?0:2200;break}}for(const q of placed){if(px>q.x-2&&px<q.x+q.w+2&&py>q.y-2&&py<q.y+q.h+2){penalty+=6000;break}}}
-    const score=penalty+Math.hypot(x+bw*.5-prefCx,y+bh*.5-prefCy);if(score<bestScore){bestScore=score;best=[x,y]}if(penalty===0)break}
+    return [penalty+Math.hypot(x+bw*.5-prefCx,y+bh*.5-prefCy),penalty,x,y]};
+   let bestScore=Infinity,bestPen=Infinity,best=null;
+   const consider=(x,y)=>{const [sc,pe,cx,cy]=evalC(x,y);if(sc<bestScore){bestScore=sc;bestPen=pe;best=[cx,cy]}return pe===0};
+   for(const [ox,oy] of (item.kind==='zone'?zoneOffsets:layoutOffsets)){if(consider(prefCx-bw*.5+ox,prefCy-bh*.5+oy))break}
+   if(bestPen>=500000){bestScore=Infinity;bestPen=Infinity;for(let yy=10;yy<=h-bh-10;yy+=26){for(let xx=10;xx<=w-bw-10;xx+=30){consider(xx,yy)}}}
    rect={x:best[0],y:best[1],w:bw,h:bh};
-  }
+  }else{const x=Math.max(0,Math.min(w-bw,rect.x)),y=Math.max(0,Math.min(h-bh,rect.y));rect={x,y,w:bw,h:bh}}
   placed.push({x:rect.x-3,y:rect.y-3,w:bw+6,h:bh+6});el.style.transform=`translate3d(${Math.round(rect.x)}px,${Math.round(rect.y)}px,0)`;
   const lx=Math.max(rect.x,Math.min(rect.x+bw,tx)),ly=Math.max(rect.y,Math.min(rect.y+bh,ty));placedSegs.push({x1:lx,y1:ly,x2:tx,y2:ty});visibleItems.push(item);
  }
@@ -249,7 +282,7 @@ const order=new T.Group();world.add(order);const orderCore=box(.42,.42,.42,mats.
 const orderTagAnchor=new T.Object3D();world.add(orderTagAnchor);const orderTag=infoSprite('订单任务包｜客户需求','500台设备 · 数量 / 交期 / 交付要求','#ffbd6e',4.4,'任务包');orderTagAnchor.add(orderTag);orderTagAnchor.position.set(0,1.2,0);orderTag.userData.isOrderTag=true;orderTag.userData.labelId='orderTag';orderTag.userData.targetObj=order;orderTag.userData.prefColor='#ffbf5e';
 const risk=new T.Group();world.add(risk);for(let i=0;i<3;i++){const r=new T.Mesh(new T.TorusGeometry(.8+i*.35,.045,8,48),new T.MeshBasicMaterial({color:0xff4b5e,transparent:true,opacity:.65-i*.12}));r.rotation.x=Math.PI/2;r.position.set(-.5,.2,-.4);risk.add(r)}const alert=textSprite('⚠  交付风险正在累积','#ff7a82',4.2);alert.position.set(-.4,4.7,-.1);alert.userData.zoneDir=[-.9,-1];alert.userData.labelId='zone-risk';risk.add(alert);risk.visible=false;
 const dataGroup=new T.Group();world.add(dataGroup);dataGroup.visible=false;const dataCurves=[],dataLineMeshes=[];let dataLinkIndex=0;
-function dataLink(a,b,title,detail,minStage,color,labelPosition){a=new T.Vector3(a.x*SPREAD,a.y,a.z*SPREAD);b=new T.Vector3(b.x*SPREAD,b.y,b.z*SPREAD);const idx=dataLinkIndex++,targetUs=[.28,.68,.06,.78],prefDirs=[[-.35,-1],[.85,-1],[1,-1.3],[-1,.55]];const mid=a.clone().lerp(b,.5);mid.y=3.8;const curve=new T.QuadraticBezierCurve3(a,mid,b);dataCurves.push(curve);const line=new T.Mesh(new T.TubeGeometry(curve,40,.022,5,false),new T.MeshBasicMaterial({color,transparent:true,opacity:.35,blending:T.AdditiveBlending}));dataGroup.add(line);dataLineMeshes.push({line,idx});const tag=infoSprite(title,detail,color,4.35);tag.position.copy(curve.getPoint(targetUs[idx]));tag.userData.minStage=minStage;tag.userData.dockIndex=idx;tag.userData.isStepTag=true;tag.userData.flowCurve=curve;tag.userData.targetU=targetUs[idx];tag.userData.prefDir=prefDirs[idx];tag.userData.labelId='step-'+idx;dataGroup.add(tag);for(let j=0;j<3;j++){const p=mesh(new T.SphereGeometry(.075,8,8),new T.MeshBasicMaterial({color}),0,0,0,dataGroup);p.userData={curve,offset:j/3}}return tag}
+function dataLink(a,b,title,detail,minStage,color,labelPosition){a=new T.Vector3(a.x*SPREAD,a.y,a.z*SPREAD);b=new T.Vector3(b.x*SPREAD,b.y,b.z*SPREAD);const idx=dataLinkIndex++,targetUs=[.28,.68,.06,.78],prefDirs=[[-.35,-1],[.85,-1],[1,-1.3],[-1,.55]];const mid=a.clone().lerp(b,.5);mid.y=3.8;const curve=new T.QuadraticBezierCurve3(a,mid,b);dataCurves.push(curve);const line=new T.Mesh(new T.TubeGeometry(curve,40,.028,5,false),new T.MeshBasicMaterial({color:0x2bb5f5,transparent:true,opacity:.55}));dataGroup.add(line);dataLineMeshes.push({line,idx});const tag=infoSprite(title,detail,'#2bb5f5',4.35,'步骤');tag.position.copy(curve.getPoint(targetUs[idx]));tag.userData.minStage=minStage;tag.userData.dockIndex=idx;tag.userData.isStepTag=true;tag.userData.flowCurve=curve;tag.userData.targetU=targetUs[idx];tag.userData.prefDir=prefDirs[idx];tag.userData.labelId='step-'+idx;dataGroup.add(tag);for(let j=0;j<3;j++){const p=mesh(new T.SphereGeometry(.075,8,8),new T.MeshBasicMaterial({color:0x1fa8e8}),0,0,0,dataGroup);p.userData={curve,offset:j/3}}return tag}
 dataLink(new T.Vector3(-6,1.8,-2.8),new T.Vector3(-.8,1.8,-3),'① 已确认订单','数量500台 · 新交期8天 · 客户要求',0,'#64e9ff',new T.Vector3(-3.8,4.5,-3.2));dataLink(new T.Vector3(-.8,1.8,-3),new T.Vector3(5.3,2.6,-2.7),'② 生产影响评估','物料缺口 · 产能冲突 · 加急需求',1,'#ffca75',new T.Vector3(2.1,5.05,-3.1));dataLink(new T.Vector3(5.3,2.6,-2.7),new T.Vector3(4.6,3.8,4),'③ 财务复核结果','加急成本 · 利润影响 · 复核意见',2,'#c5a7ff',new T.Vector3(7.1,4.2,.6));dataLink(new T.Vector3(-.8,1.8,-3),new T.Vector3(4.6,3.8,4),'④ 排产与决策建议','风险等级 · 调整方案 · 待决策事项',1,'#78f1bd',new T.Vector3(.3,5.8,.8));
 const stepTagsCreated=[...dataGroup.children].filter(o=>o.userData&&o.userData.isStepTag);
 function buildingAnchor(parent,x,y,z){const o=new T.Object3D();o.position.set(x,y,z);parent.add(o);return o}
@@ -288,29 +321,36 @@ teachingScenes.management.short={input:['订单与变更记录','生产风险与
 teachingScenes.sales.trad={title:'传统接单：人工录单与电话确认',lead:'需求靠表格与电话传递，信息不同步、版本容易出错。',short:{input:['客户需求记录','原交期 10 天','口头/消息催单'],output:['人工 Excel 表格','电话逐项确认','局部信息同步'],human:['手动核对版本','再确认变更口径','对客户回复负责']}};
 teachingScenes.production.trad={title:'传统排产：表格滞后、事后救火',lead:'订单变更迟迟传不到生产，物料缺口与冲突到上线才暴露。',short:{input:['延迟收到的表格','人工盘点库存','经验排产计划'],output:['电话问物料缺口','事后发现冲突','成本暂不清晰'],human:['逐个电话确认','临时加班赶工','现场协调拍板']}};
 teachingScenes.management.trad={title:'传统复盘：拼凑报表、被动追问',lead:'管理层拿到的是滞后拼表，只能反复追问再拍板。',short:{input:['各部门零散报表','电话追问进度','滞后成本数据'],output:['手工拼 Excel','风险靠追问还原','方案凭经验估'],human:['反复开会核对','人工权衡取舍','承担延期结果']}};
+const sceneEffData={
+ sales:[['需求整理与录单','约 40 分钟 · 手工表格','约 3 分钟 + 确认'],['变更核对与同步','约 2 小时 · 易漏版本','实时同步同一版本'],['交期确认与回复','反复沟通 · 约半天','约 5 分钟拍板回复']],
+ production:[['变更感知与上报','约 4 小时后才知道','实时预警（分钟级）'],['物料与产能评估','约半天 · 电话盘点','约 3 分钟自动测算'],['排产调整方案','临时救火 · 无备选','约 10 分钟出 2 套方案']],
+ management:[['经营数据汇总','约 1 天 · 人工拼表','约 10 分钟自动成表'],['异常与风险识别','事后 1～2 天暴露','提前 15 分钟内预警'],['跨部门决策周期','反复开会追问','约 30 分钟定取舍']]
+};
+function renderSceneEff(id){const rows=sceneEffData[id]||[];let html='<div class="sef-c h">对比环节</div><div class="sef-c h">传统模式</div><div class="sef-c h">AI 赋能</div>';for(const r of rows){html+=`<div class="sef-c">${r[0]}</div><div class="sef-c ct-t ${mode==='traditional'?'hl':''}">${r[1]}</div><div class="sef-c ct-a ${mode==='ai'?'hl':''}">${r[2]}</div>`}$('sefGrid').innerHTML=html}
 const sceneConfigs={sales:{group:salesG,stage:0,color:0x64e9ff,links:[0]},production:{group:factoryG,stage:2,color:0xffca75,links:[1,3]},management:{group:manageG,stage:3,color:0x78f1bd,links:[2,3]}};
 const storyBrief={
  traditional:['销售人工记录并录入表格，其他部门此时还看不到完整订单。','交期变更留在沟通和表格里，生产、财务与管理层仍按原信息工作。','订单传到生产才暴露物料与产能冲突，成本也尚未汇总。','延期风险最后才上报，管理层需反复追问、核对表格找原因。'],
  ai:['AI 整理需求为结构化订单，销售确认后各部门同步同一版本。','交期变化即时同步生产、财务和管理，影响评估同时启动。','AI 提前给出排产建议与物料预警，财务同步测算加急成本。','管理层围绕同一张经营视图定优先级、定责任人、做取舍。']
 };
 function setMode(next){
- mode=next;document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));risk.visible=false;dataGroup.visible=mode==='ai';modeRings.visible=mode==='ai';routeLine.material.color.set(mode==='ai'?0x45e6df:0xffa34b);orderCore.material=mode==='ai'?mats.cyan:mats.amber;ring.material.color.set(mode==='ai'?0x70fff4:0xffb258);orderLight.color.set(mode==='ai'?0x45e6df:0xff8b3d);
+ mode=next;document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));risk.visible=false;dataGroup.visible=mode==='ai';modeRings.visible=mode==='ai';routeLine.material.color.set(mode==='ai'?0x0ea5b7:0xe8871e);routeLine.material.opacity=.92;orderCore.material=mode==='ai'?mats.cyan:mats.amber;ring.material.color.set(mode==='ai'?0x70fff4:0xffb258);orderLight.color.set(mode==='ai'?0x45e6df:0xff8b3d);
  $('timelineFill').style.background=mode==='ai'?'linear-gradient(90deg,#3b9cff,#45e6df,#72f1b8)':'linear-gradient(90deg,#ffb454,#ff6269)';$('orderDot').style.background=mode==='ai'?'#45e6df':'#ffb454';$('orderDot').style.boxShadow=mode==='ai'?'0 0 15px #45e6df':'0 0 15px #ffb454';
- $('legendFlow').textContent=mode==='ai'?'地面路径（3D 订单流·AI 青）':'地面路径（3D 订单流·传统橙）';$('legendGroundIcon').setAttribute('stroke',mode==='ai'?'#45e6df':'#ffa34b');$('legendDataLine').style.display=mode==='ai'?'flex':'none';
+ $('legendFlow').textContent=mode==='ai'?'地面路径（3D 订单流·AI 青）':'地面路径（3D 订单流·传统橙）';$('legendGroundIcon').setAttribute('stroke',mode==='ai'?'#0ea5b7':'#e8871e');$('legendDataLine').style.display=mode==='ai'?'flex':'none';
  document.querySelectorAll('#compareTable .ct-row:not(:first-child)').forEach(r=>{r.classList.toggle('hl-ai',mode==='ai');r.classList.toggle('hl-trad',mode==='traditional')});
  if(currentView!=='story'){showDetail(currentView);return}showStory();restart()
 }
 function restart(){if(currentView!=='story')showStory();startTime=performance.now();lastTick=performance.now();progress=0;lastStage=-1;playing=true;$('playBtn').textContent='Ⅱ 暂停';updateStory(0)}
 function updateStory(i){if(i===lastStage)return;lastStage=i;const s=scripts[mode][i];$('chapter').textContent=s[0];$('sceneTitle').textContent=s[1];$('sceneSub').textContent=s[2];$('storyKicker').textContent=s[3];$('storyKicker').style.color=mode==='ai'?'#45e6df':'#ffb454';$('storyDesc').textContent=storyBrief[mode][i];$('humanRule').textContent=s[6];$('orderStatus').textContent=s[7];const pack=orderPackages[mode][i];redrawInfo(orderTag,pack[0],pack[1],mode==='ai'?'#6ff5e8':'#ffbd6e');dataGroup.children.forEach(o=>{if(o.userData.minStage!==undefined)o.visible=i>=o.userData.minStage});$('stepRail').dataset.mode=mode;document.querySelectorAll('.stage-step').forEach((b,bi)=>{const st=bi===i?'current':(bi<i?'done':'todo');b.className='stage-step '+st;b.querySelector('i').textContent=bi===i?'▶':(bi<i?'✓':'○')})}
 function fillList(id,items){const ul=$(id);ul.innerHTML='';items.forEach(text=>{const li=document.createElement('li');li.textContent=text;ul.appendChild(li)})}
-function showStory(){currentView='story';document.body.classList.remove('in-scene');$('storyView').hidden=false;$('detailView').hidden=true;stage.classList.remove('in-scene');$('sceneFlowBar').style.display='none';focusRing.visible=false;dataLineMeshes.forEach(o=>{o.line.material.opacity=.35});document.querySelectorAll('.panel-tab').forEach(b=>b.classList.toggle('active',b.dataset.view==='story'));document.querySelector('.panel').scrollTop=0;lastStage=-1;updateStory(Math.min(3,Math.floor(progress*4)));$('playBtn').textContent=progress>=1?'↻ 再次演示':(playing?'Ⅱ 暂停':'▶ 继续')}
-function showDetail(id){const d=teachingScenes[id];if(!d)return;const cfg=sceneConfigs[id];const isAI=mode==='ai';playing=false;progress=cfg.stage/4+.002;startTime=performance.now()-progress*duration;lastStage=-1;updateStory(cfg.stage);currentView=id;document.body.classList.add('in-scene');$('storyView').hidden=true;$('detailView').hidden=false;stage.classList.add('in-scene');$('sceneFlowBar').style.display='grid';const pkg=isAI?d.short:d.trad.short;fillList('sfbInput',pkg.input);fillList('sfbOutput',pkg.output);fillList('sfbHuman',pkg.human);$('sfbTitle2').textContent=isAI?'② AI 产出':'② 人工处理';$('sceneHintText').textContent=isAI?'三步内容已呈现在左图：① 输入材料 → ② AI 产出 → ③ 人工确认。点左下角可原地切到传统模式对比。':'当前为传统模式（② 人工处理）。点左下角「AI 赋能模式」可留在本场景原地对比 AI 效果。';$('detailTag').textContent=d.tag+(isAI?' · AI 赋能':' · 传统模式');$('detailLead').textContent=isAI?d.lead:d.trad.lead;$('detailPrompt').textContent=d.prompt;$('chapter').textContent=d.tag+' · '+(isAI?'AI 赋能':'传统模式');$('sceneTitle').textContent=isAI?d.title:d.trad.title;$('sceneSub').textContent=isAI?d.lead:d.trad.lead;focusRing.visible=true;focusRing.position.set(cfg.group.position.x,.18,cfg.group.position.z);focusRing.material.color.set(isAI?cfg.color:0xffb454);dataLineMeshes.forEach(o=>{o.line.material.opacity=isAI?(cfg.links.includes(o.idx)?.85:.08):.35});document.querySelectorAll('.panel-tab').forEach(b=>b.classList.toggle('active',b.dataset.view===id));document.querySelector('.panel').scrollTop=0}
+function showStory(){currentView='story';document.body.classList.remove('in-scene');$('storyView').hidden=false;$('detailView').hidden=true;stage.classList.remove('in-scene');$('sceneFlowBar').style.display='none';focusRing.visible=false;dataLineMeshes.forEach(o=>{o.line.material.opacity=.55});document.querySelectorAll('.panel-tab').forEach(b=>b.classList.toggle('active',b.dataset.view==='story'));document.querySelector('.panel').scrollTop=0;lastStage=-1;updateStory(Math.min(3,Math.floor(progress*4)));$('playBtn').textContent=progress>=1?'↻ 再次演示':(playing?'Ⅱ 暂停':'▶ 继续');updateOverlayLabels()}
+function showDetail(id){const d=teachingScenes[id];if(!d)return;const cfg=sceneConfigs[id];const isAI=mode==='ai';playing=false;progress=cfg.stage/4+.002;startTime=performance.now()-progress*duration;lastStage=-1;updateStory(cfg.stage);currentView=id;document.body.classList.add('in-scene');$('storyView').hidden=true;$('detailView').hidden=false;stage.classList.add('in-scene');$('sceneFlowBar').style.display='grid';const pkg=isAI?d.short:d.trad.short;fillList('sfbInput',pkg.input);fillList('sfbOutput',pkg.output);fillList('sfbHuman',pkg.human);$('sfbTitle2').textContent=isAI?'② AI 产出':'② 人工处理';$('sceneHintText').textContent=isAI?'三步内容已呈现在左图：① 输入材料 → ② AI 产出 → ③ 人工确认。点左下角可原地切到传统模式对比。':'当前为传统模式（② 人工处理）。点左下角「AI 赋能模式」可留在本场景原地对比 AI 效果。';renderSceneEff(id);$('detailTag').textContent=d.tag+(isAI?' · AI 赋能':' · 传统模式');$('detailLead').textContent=isAI?d.lead:d.trad.lead;$('detailPrompt').textContent=d.prompt;$('chapter').textContent=d.tag+' · '+(isAI?'AI 赋能':'传统模式');$('sceneTitle').textContent=isAI?d.title:d.trad.title;$('sceneSub').textContent=isAI?d.lead:d.trad.lead;focusRing.visible=true;focusRing.position.set(cfg.group.position.x,.18,cfg.group.position.z);focusRing.material.color.set(isAI?cfg.color:0xffb454);dataLineMeshes.forEach(o=>{o.line.material.opacity=isAI?(cfg.links.includes(o.idx)?.85:.1):.45});document.querySelectorAll('.panel-tab').forEach(b=>b.classList.toggle('active',b.dataset.view===id));document.querySelector('.panel').scrollTop=0;updateOverlayLabels()}
 document.querySelectorAll('.panel-tab').forEach(b=>b.addEventListener('click',()=>b.dataset.view==='story'?showStory():showDetail(b.dataset.view)));
 $('backStory').onclick=showStory;
 $('copyPromptBtn').onclick=async()=>{const text=$('detailPrompt').textContent,btn=$('copyPromptBtn');try{await navigator.clipboard.writeText(text)}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}btn.textContent='✓ 已复制';setTimeout(()=>{btn.textContent='复制提示词'},1600)};
 
 function jumpStage(i){const n=Math.max(0,Math.min(3,i));showStory();playing=false;progress=n/4+.002;startTime=performance.now()-progress*duration;lastTick=performance.now();lastStage=-1;updateStory(n);$('playBtn').textContent='▶ 继续'}
 document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+window.addEventListener('keydown',e=>{if(e.code!=='Space')return;const t=document.activeElement,tag=t&&t.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(t&&t.isContentEditable))return;e.preventDefault();if(e.repeat||currentView!=='story')return;$('playBtn').click()});
 $('playBtn').onclick=()=>{if(progress>=1){restart();return}playing=!playing;$('playBtn').textContent=playing?'Ⅱ 暂停':'▶ 继续';if(playing)startTime=performance.now()-progress*duration};
 $('replayBtn').onclick=restart;
 document.querySelectorAll('.stage-step').forEach(b=>b.addEventListener('click',()=>jumpStage(Number(b.dataset.stage))));
