@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一张订单的两种旅程 v1.0.1 测试报告</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f3f6fa;color:#1c2b3a;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;padding:28px 20px}
+.wrap{max-width:1180px;margin:0 auto}
+.card{background:#fff;border-radius:14px;padding:26px 28px;margin-bottom:20px;box-shadow:0 2px 10px rgba(20,45,80,.06)}
+h1{font-size:26px;margin-bottom:10px}h2{font-size:20px;margin-bottom:14px;padding-left:10px;border-left:4px solid #1677ff}
+.banner{background:linear-gradient(135deg,#0b7a43,#11a35d);color:#fff;border-radius:14px;padding:22px 26px;margin-bottom:20px}
+.banner .big{font-size:28px;font-weight:800;margin-bottom:6px}
+.badge{display:inline-block;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:6px;font-size:13px;margin-right:8px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border:1px solid #e3eaf2;padding:10px 11px;text-align:left;vertical-align:top}
+th{background:#f0f5fb;color:#2a4563}
+tr:nth-child(even) td{background:#fafcfe}
+.pass{color:#0b8a48;font-weight:700;white-space:nowrap}.ok-t{color:#0b8a48;font-weight:700}.warn-t{color:#c77900;font-weight:700}
+.desc{color:#3d5268}code{background:#eef3f9;padding:2px 6px;border-radius:4px;font-size:12.5px;color:#0c4a86;word-break:break-all}
+pre{background:#102033;color:#cde8ff;padding:14px 16px;border-radius:10px;overflow-x:auto;margin-top:10px;font-size:13px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.g2{grid-template-columns:1fr}}
+.shot{border:1px solid #e3eaf2;border-radius:10px;overflow:hidden;background:#0b1624}
+.shot img{width:100%;display:block}.shot .cap{padding:10px 12px;font-size:12.5px;color:#33495f;background:#fff}
+ul{padding-left:20px}li{margin-bottom:6px}
+</style>
+</head>
+<body><div class="wrap">
+<div class="banner">
+  <div class="big">✔ v1.0.1 测试报告：案例测试 + 用户角色测试 Loop 全部通过</div>
+  <div><span class="badge">最终 15 / 15 通过（100%）</span><span class="badge">84 组布局矩阵 0 重叠</span><span class="badge">0 pageerror</span><span class="badge">离线自包含通过</span></div>
+  <div style="margin-top:10px;font-size:14px;opacity:.95">被测快照：versions/一张订单的两种旅程-MVP-v1.0.1.html ｜ 测试日期：2026-12-30 ｜ 依据：《3D创作SOP与规范 V2.0.0》7.3</div>
+</div>
+
+<div class="card">
+  <h2>一、结论与用户问题根因</h2>
+  <ul>
+    <li><b>用户反馈已修复</b>：传统模式和 AI 赋能模式四步走完后，进度条均到达 <b>100%</b> 并保持。</li>
+    <li><b>改前实测复现</b>：未改代码时点左上四幕进度条宽度为 <code>[0.2%, 0.2%, 50.2%, 50.2%]</code>，第四幕点「下一步」只有 <code>75.2%</code>。根因是第四幕锚点设在 75.2% 且「下一步」重复跳回 75.2%，加上进度条只在下一帧渲染才刷新。</li>
+    <li><b>新规则</b>：点第 1～4 幕或「下一步」立即显示 <b>25% / 50% / 75% / 100%</b>（第四幕再点下一步不回退）；「自动演示 / 重播」从 0 平滑播放到 100% 停住并自动静音。</li>
+    <li><b>案例测试额外挖出的两个隐藏 Bug（已一并修复并验证）</b>：
+      ① v0.9.0 音效补丁恢复代码时误删了 v0.8.0 的「收起/展开右栏」和「分隔条拖拽调宽」JS（之前点「收起面板」实际无反应）；
+      ② 1366 宽度折叠面板时 AI「步骤②」卡片会压住右上角「展开面板」按钮。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>二、测试角色与全部用例结果（第 5 轮终验）</h2>
+  <p style="margin-bottom:12px;color:#4a6078;font-size:14px">覆盖 4 类用户角色：企业管理者学员（对比认知）、企业培训讲师（课堂控场）、首访体验用户（默认状态与自动演示）、边界与乱序操作者（异常操作与压力测试）。</p>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>编号</th><th>分组</th><th>测试项</th><th>结果</th><th>实测结果摘要</th></tr></thead>
+    <tbody><tr><td><b>U-04</b></td><td>U 组</td><td>首访离线自包含与默认静音</td><td><span class="pass">✔ 通过</span></td><td class="desc">offline=True 离线自包含打开，首访静置 1.5s 零声音、提示音默认开、背景音乐默认关</td></tr>
+<tr><td><b>C-01</b></td><td>C 组</td><td>传统四幕点击进度 25/50/75/100</td><td><span class="pass">✔ 通过</span></td><td class="desc">传统四幕点击宽度=[25.0, 50.0, 75.0, 100.0]，stage=[0, 1, 2, 3]，点击后均暂停</td></tr>
+<tr><td><b>C-02</b></td><td>C 组</td><td>AI 四幕点击进度 25/50/75/100</td><td><span class="pass">✔ 通过</span></td><td class="desc">AI 四幕点击宽度=[25.0, 50.0, 75.0, 100.0]</td></tr>
+<tr><td><b>C-03</b></td><td>C 组</td><td>下一步按钮四步闭环且第四幕不回退</td><td><span class="pass">✔ 通过</span></td><td class="desc">从第一幕连点下一步=[25.0, 50.0, 75.0, 100.0]，第四幕再点两次=100.0%,100.0% 不回退</td></tr>
+<tr><td><b>C-05a</b></td><td>C 组</td><td>重播按钮从 100% 归零并重新播放</td><td><span class="pass">✔ 通过</span></td><td class="desc">第四幕点重播后 barPct=0.1111111111111111% 且恢复播放</td></tr>
+<tr><td><b>C-06</b></td><td>C 组</td><td>音效五规则与开关独立性全量复核</td><td><span class="pass">✔ 通过</span></td><td class="desc">传统/AI 四幕步骤音增量={'traditional': 4, 'ai': 4}；四 tab 增量=0；风险持续音随视觉启停、暂停 suspend 继续恢复、开关独立均通过</td></tr>
+<tr><td><b>C-07</b></td><td>C 组</td><td>双模式业务语义与效率表对比一致性</td><td><span class="pass">✔ 通过</span></td><td class="desc">传统/AI 四幕文案各自匹配模式，效率对比表高亮列随模式切换正确</td></tr>
+<tr><td><b>C-08</b></td><td>C 组</td><td>场景页与流程页职责隔离及原地切换</td><td><span class="pass">✔ 通过</span></td><td class="desc">三场景页正常进入、播放控件隐藏、原地切传统/AI 不自动重播、返回流程讲解正常</td></tr>
+<tr><td><b>C-09</b></td><td>C 组</td><td>标签拖动持久化、复位与显隐开关</td><td><span class="pass">✔ 通过</span></td><td class="desc">铭牌拖动位移 95px 并持久化、刷新保持、复位清空；建筑/步骤标签开关正常</td></tr>
+<tr><td><b>C-10</b></td><td>C 组</td><td>右栏折叠放大与分隔条拖拽调宽</td><td><span class="pass">✔ 通过</span></td><td class="desc">折叠右栏舞台宽 1252→1600px，展开正常；分隔条拖拽 340→423px、双击复位 340px</td></tr>
+<tr><td><b>U-01</b></td><td>U 组</td><td>学员小李：传统与 AI 对比认知完整流程</td><td><span class="pass">✔ 通过</span></td><td class="desc">学员视角传统四步 [25.0, 50.0, 75.0, 100.0] 含风险波纹 vs AI 四步 [25.0, 50.0, 75.0, 100.0] 无风险波纹，阶段引导词区分明确</td></tr>
+<tr><td><b>U-02</b></td><td>U 组</td><td>讲师张老师：课堂投屏控场完整流程</td><td><span class="pass">✔ 通过</span></td><td class="desc">讲师逐幕→100%→空格暂停/继续→场景页 0 步骤音→原地切模式→折叠无重叠→展开流程全通</td></tr>
+<tr><td><b>U-03</b></td><td>U 组</td><td>边界操作者：乱序点击与反复切换压力流程</td><td><span class="pass">✔ 通过</span></td><td class="desc">乱序操作全部状态自洽、0 报错；elementFromPoint 证实重播按钮无 DOM 遮挡（右下角浅色字为外部截图水印）</td></tr>
+<tr><td><b>C-04</b></td><td>C 组</td><td>自动播放自然走完四步停在 100% 并静音</td><td><span class="pass">✔ 通过</span></td><td class="desc">高倍率真实播完第四幕自然结束：progress=1、宽度=100%、按钮「↻ 再次演示」、声音自动挂起</td></tr>
+<tr><td><b>M-01</b></td><td>M 组</td><td>84 组分辨率×模式×幕×折叠与场景页零重叠矩阵</td><td><span class="pass">✔ 通过</span></td><td class="desc">84 组全量布局矩阵（48 组主流程 + 36 组场景页）DOM 重叠 = 0，0 pageerror</td></tr></tbody>
+  </table></div>
+</div>
+
+<div class="card">
+  <h2>三、Loop 迭代记录（5 轮全量实测，真实失败不隐瞒）</h2>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>轮次</th><th>通过率</th><th>发现的问题</th><th>根因与修复</th></tr></thead>
+    <tbody><tr><td>基线复现（修改前 v1.0.0 代码）</td><td class="warn-t">未通过（成功复现用户 Bug）</td><td>点左上四幕实测宽度 [0.2%, 0.2%, 50.2%, 50.2%]，第四幕点「下一步」为 75.2%，永远到不了 100%。</td><td>根因有二：① jumpStage 把进度锚点设为 n/4+0.002（第4幕仅 75.2%）且 nextBtn 到顶仍跳回 75.2%；② 进度条 DOM 只在 animate 下一帧刷新，低帧率下跳步后延迟不更新。另在案例预检中发现 v0.9.0 音效补丁恢复代码时误删了 v0.8.0 的「面板折叠 + 分隔条拖拽」8 行 JS（点击收起面板实际无反应）。</td></tr>
+<tr><td>Loop 第 1 轮（Round 1）</td><td class="warn-t">12 / 15（80.0%）</td><td>C-06、U-01、M-01 失败。</td><td>U-01：jumpStage 只在下一帧 animate 才更新 risk.visible，点击瞬间读取为旧值；C-06：测试脚本用「重播→点暂停按钮」准备状态误将 soundPausedByUser 置 true；M-01：面板折叠后测试仍用鼠标点隐藏的 .panel-tab 导致超时。修复：产品 jumpStage 立即同步 risk.visible；修正测试脚本状态准备与隐藏态调用方式。</td></tr>
+<tr><td>Loop 第 2 轮（Round 2）</td><td class="warn-t">12 / 15（80.0%）</td><td>C-06、C-07、M-01 失败（测试脚本补丁未写入）。</td><td>测试补丁脚本因一处字符串未命中触发 AssertionError 中断，未写出 tests/user-case-tests.py，而 Bash 未加 set -e 仍执行了旧脚本；同时产品 jumpStage 同步生效，暴露了 C-07 测试脚本自身的顺序笔误（循环点到第四幕后却断言第一幕无风险）。修复：Bash 加 set -e 并 py_compile 校验写入，修正 C-07 断言顺序与 C-06 连续跳同幕不触发步骤音的序列设计。</td></tr>
+<tr><td>Loop 第 3 轮（Round 3）</td><td class="warn-t">14 / 15（93.33%）</td><td>仅 M-01 失败：矩阵组数断言为 60，实际组合数为 84。</td><td>测试公式漏乘 3 种分辨率：正确组合为 48 组主流程 + 36 组场景页 = 84 组。修正测试计数公式与方案文档（产品无改动）。</td></tr>
+<tr><td>Loop 第 4 轮（Round 4）</td><td class="warn-t">14 / 15（93.33%）</td><td>M-01 完整跑完 84 组，抓出 5 组真实 DOM 重叠。</td><td>1366×768 + 右栏折叠态下，AI 模式「步骤② 生产影响评估」卡片（stage 1/2/3 及生产/管理场景）延伸进右上角，与「#panelExpandBtn 展开面板」按钮重叠。根因：标签避让算法 uiRects 障碍物清单未包含 #panelExpandBtn，且未过滤隐藏元素。修复：将 #panelExpandBtn 纳入避让并过滤 display:none。</td></tr>
+<tr><td>Loop 第 5 轮（Round 5 · 终验）</td><td class="ok-t">15 / 15（100%）</td><td>全部通过，0 pageerror，84 组布局矩阵重叠数 = 0；关键截图人工/模型目检通过。</td><td>达到 SOP V2.0.0 7.3 节 Loop 交付门槛。单点视觉重叠问题 1 轮即修复到位（≤2 轮停止线内）。</td></tr></tbody>
+  </table></div>
+  <p style="margin-top:12px;font-size:13.5px;color:#4a6078">返工轮次说明：所有产品问题（进度条、折叠回归、步骤②重叠）均 1 次修复到位，未超过「单点返工 ≤2 轮」停止线；Round 1～3 其余失败为测试脚本自身准备序列与计数算术笔误，均已如实修正并重跑全套件。</p>
+</div>
+
+<div class="card">
+  <h2>四、关键实测截图证据</h2>
+  <div class="g2">
+    <div class="shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HjDlbnAROohc5Dxljn6c4txKnSc" alt="传统第四幕100%" loading="lazy"><div class="cap">传统第四幕：进度条满格 100%，交付风险红圈与警示标签清晰可见</div></div>
+    <div class="shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BGdXbIKfQoQVvux6qQSc5rPEnFb" alt="AI第四幕100%" loading="lazy"><div class="cap">AI 赋能第四幕：进度条满格 100%，①～④ 步骤卡与任务包层次分明</div></div>
+    <div class="shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Wu02bZNCdolnboxbH0AcIdKnnHb" alt="自然播完100%" loading="lazy"><div class="cap">自动播放自然结束：100% 停格，按钮自动切换为「↻ 再次演示」</div></div>
+    <div class="shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PBImbQqk2ot58ExUP7WcMrKCnec" alt="1366折叠态修复后" loading="lazy"><div class="cap">修复后 1366 折叠态：步骤② 位于「展开面板」按钮下方，不再重叠</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>五、复现命令与本地证据路径</h2>
+  <ul>
+    <li>测试方案：<code>tests/test-plan.md</code> ｜ 测试脚本：<code>tests/user-case-tests.py</code></li>
+    <li>各轮原始 JSON：<code>tests/results-round-1.json</code> ～ <code>results-round-5.json</code></li>
+    <li>截图原图目录：<code>tests/screenshots/</code>（共 7 张关键状态截图）</li>
+  </ul>
+  <pre>python3 tests/user-case-tests.py --round 6</pre>
+  <p style="margin-top:10px;font-size:13px;color:#4a6078">注：内嵌证据图使用平台托管图床，联网可见；测试报告正文、表格与复现命令离线全部可读。</p>
+</div>
+</div></body></html>

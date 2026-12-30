@@ -1,0 +1,114 @@
+{
+  "round": 1,
+  "total": 15,
+  "passed": 12,
+  "failed": 3,
+  "pass_rate": 80.0,
+  "results": [
+    {
+      "id": "U-04",
+      "group": "U",
+      "name": "首访离线自包含与默认静音",
+      "passed": true,
+      "detail": "offline=True 离线自包含打开，首访静置 1.5s 零声音、提示音默认开、背景音乐默认关"
+    },
+    {
+      "id": "C-01",
+      "group": "C",
+      "name": "传统四幕点击进度 25/50/75/100",
+      "passed": true,
+      "detail": "传统四幕点击宽度=[25.0, 50.0, 75.0, 100.0]，stage=[0, 1, 2, 3]，点击后均暂停"
+    },
+    {
+      "id": "C-02",
+      "group": "C",
+      "name": "AI 四幕点击进度 25/50/75/100",
+      "passed": true,
+      "detail": "AI 四幕点击宽度=[25.0, 50.0, 75.0, 100.0]"
+    },
+    {
+      "id": "C-03",
+      "group": "C",
+      "name": "下一步按钮四步闭环且第四幕不回退",
+      "passed": true,
+      "detail": "从第一幕连点下一步=[25.0, 50.0, 75.0, 100.0]，第四幕再点两次=100.0%,100.0% 不回退"
+    },
+    {
+      "id": "C-05a",
+      "group": "C",
+      "name": "重播按钮从 100% 归零并重新播放",
+      "passed": true,
+      "detail": "第四幕点重播后 barPct=0.1111111111111111% 且恢复播放"
+    },
+    {
+      "id": "C-06",
+      "group": "C",
+      "name": "音效五规则与开关独立性全量复核",
+      "passed": false,
+      "detail": "测试前声音未处于可播状态"
+    },
+    {
+      "id": "C-07",
+      "group": "C",
+      "name": "双模式业务语义与效率表对比一致性",
+      "passed": true,
+      "detail": "传统/AI 四幕文案各自匹配模式，效率对比表高亮列随模式切换正确"
+    },
+    {
+      "id": "C-08",
+      "group": "C",
+      "name": "场景页与流程页职责隔离及原地切换",
+      "passed": true,
+      "detail": "三场景页正常进入、播放控件隐藏、原地切传统/AI 不自动重播、返回流程讲解正常"
+    },
+    {
+      "id": "C-09",
+      "group": "C",
+      "name": "标签拖动持久化、复位与显隐开关",
+      "passed": true,
+      "detail": "铭牌拖动位移 95px 并持久化、刷新保持、复位清空；建筑/步骤标签开关正常"
+    },
+    {
+      "id": "C-10",
+      "group": "C",
+      "name": "右栏折叠放大与分隔条拖拽调宽",
+      "passed": true,
+      "detail": "折叠右栏舞台宽 1252→1600px，展开正常；分隔条拖拽 340→423px、双击复位 340px"
+    },
+    {
+      "id": "U-01",
+      "group": "U",
+      "name": "学员小李：传统与 AI 对比认知完整流程",
+      "passed": false,
+      "detail": "传统第四幕应有风险波纹(False)，AI 应无(False)"
+    },
+    {
+      "id": "U-02",
+      "group": "U",
+      "name": "讲师张老师：课堂投屏控场完整流程",
+      "passed": true,
+      "detail": "讲师逐幕→100%→空格暂停/继续→场景页 0 步骤音→原地切模式→折叠无重叠→展开流程全通"
+    },
+    {
+      "id": "U-03",
+      "group": "U",
+      "name": "边界操作者：乱序点击与反复切换压力流程",
+      "passed": true,
+      "detail": "连点第四幕下一步、跳步续播、空格、连切模式、进度条右端、折叠态切模式均无状态错乱、0 报错"
+    },
+    {
+      "id": "C-04",
+      "group": "C",
+      "name": "自动播放自然走完四步停在 100% 并静音",
+      "passed": true,
+      "detail": "高倍率真实播完第四幕自然结束：progress=1、宽度=100%、按钮「↻ 再次演示」、声音自动挂起"
+    },
+    {
+      "id": "M-01",
+      "group": "M",
+      "name": "60 组分辨率×模式×幕×折叠与场景页零重叠矩阵",
+      "passed": false,
+      "detail": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".panel-tab[data-view=\\\"sales\\\"]\")\n    - locator resolved to <button class=\"panel-tab\" data-view=\"sales\">销售场景</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    31 × waiting for element to be visible, enabled and stable\n       - element is not visible\n"
+    }
+  ]
+}
