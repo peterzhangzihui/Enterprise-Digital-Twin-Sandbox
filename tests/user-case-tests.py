@@ -2,7 +2,7 @@ import sys, json, time, os
 from playwright.sync_api import sync_playwright
 
 ROOT = '/home/user/Doubao/chats/38462718809536770'
-HTML_URL = f'file://{ROOT}/versions/一张订单的两种旅程-MVP-v1.1.0.html'
+HTML_URL = f'file://{ROOT}/versions/一张订单的两种旅程-MVP-v1.1.1.html'
 OUT_DIR = f'{ROOT}/tests'
 SHOT_DIR = f'{OUT_DIR}/screenshots'
 os.makedirs(SHOT_DIR, exist_ok=True)
@@ -485,8 +485,8 @@ with sync_playwright() as p:
         href_on = plink.get_attribute('#mgOnlineLink', 'href')
         assert href_on and 'app_17mybhwejzf' in href_on, f'在线链接不对: {href_on}'
         href_local = plink.get_attribute('#mgLocalLink', 'href')
-        local_abs = os.path.normpath(os.path.join(ROOT, href_local))
-        assert os.path.isfile(local_abs), f'仓库内离线目标不存在: {local_abs}'
+        assert href_local == '#', f'离线链接应走防呆拦截而非裸相对地址: {href_local}'
+        assert plink.evaluate("document.querySelector('#mgLocalLink').getAttribute('data-lg-guard')==='1' && window.__linkGuard && window.__linkGuard.config.candidates.length>=4"), '离线打开保护未挂载'
         plink.locator('#magnifierCard').scroll_into_view_if_needed()
         plink.wait_for_timeout(120)
         geo = plink.evaluate("() => { const r=document.querySelector('#magnifierCard').getBoundingClientRect(); const pr=document.querySelector('.panel').getBoundingClientRect(); return {left:r.left,right:r.right,pright:pr.right,width:r.width}; }")
@@ -495,6 +495,42 @@ with sync_playwright() as p:
         return f'放大镜卡片在线/离线链接有效，1366px 下无横向溢出（卡片宽 {round(geo["width"])}px）'
     run_case('C-11', 'C', '流程放大镜跨项目入口卡片链接与布局校验', c11)
     ctx4.close()
+
+    # ---------- C-12 「本机离线打开」在在线网页点击不跳「应用不存在」 ----------
+    def c12():
+        import http.server, threading, functools
+        ROOT_MAIN = os.path.dirname(os.path.abspath(__file__))
+        # serve versions dir containing v1.1.1 snapshot
+        ver_dir = os.path.join(ROOT, 'versions')
+        srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=ver_dir))
+        port = srv.server_address[1]
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            ctxo = browser.new_context(viewport={'width': 1366, 'height': 768}, offline=False)
+            ctxo.route('**/*', lambda route: route.continue_() if '127.0.0.1' in route.request.url else route.abort())
+            po = ctxo.new_page()
+            errs_o = []
+            po.on('pageerror', lambda e: errs_o.append(str(e)))
+            po.goto('http://127.0.0.1:%d/' % port + __import__('urllib.parse').parse.quote('一张订单的两种旅程-MVP-v1.1.1.html'))
+            wait_loader(po)
+            po.evaluate("if(document.body.classList.contains('in-scene'))document.querySelector('.panel-tab[data-view=\"story\"]').click()")
+            po.locator('#mgLocalLink').scroll_into_view_if_needed(); po.wait_for_timeout(150)
+            before_pages = len(ctxo.pages)
+            po.click('#mgLocalLink'); po.wait_for_timeout(500)
+            vis = po.evaluate("document.querySelector('#linkGuardModal') && document.querySelector('#linkGuardModal').classList.contains('show')")
+            why = po.inner_text('#lgWhyText')
+            on_href = po.get_attribute('#lgOnlineBtn', 'href')
+            assert vis and '在线网页版' in why and 'app_17mybhwejzf' in on_href, f'在线点击未正确弹指引: vis={vis}, why={why[:40]}'
+            assert po.url.endswith('.html') and len(ctxo.pages) == before_pages, f'页面发生跳转或多开标签: {po.url}'
+            po.screenshot(path=f'{SHOT_DIR}/c12-opt1-online-local-open-guide.png')
+            po.keyboard.press('Escape'); po.wait_for_timeout(120)
+            assert not po.evaluate("document.querySelector('#linkGuardModal').classList.contains('show')"), 'ESC 未关闭弹窗'
+            assert not errs_o, f'点击后 pageerror: {errs_o}'
+            ctxo.close()
+        finally:
+            srv.shutdown(); srv.server_close()
+        return '在线协议下点「本机离线打开」被拦截并弹出 3 方式指引（在线入口指向选项二正确应用），不新开标签、不跳 404，ESC 正常关闭'
+    run_case('C-12', 'C', '放大镜「本机离线打开」在线点击防「应用不存在」回归测试', c12)
 
     browser.close()
 

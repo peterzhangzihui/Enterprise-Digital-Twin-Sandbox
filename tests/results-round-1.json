@@ -1,9 +1,9 @@
 {
   "round": 1,
-  "total": 15,
-  "passed": 12,
-  "failed": 3,
-  "pass_rate": 80.0,
+  "total": 17,
+  "passed": 17,
+  "failed": 0,
+  "pass_rate": 100.0,
   "results": [
     {
       "id": "U-04",
@@ -38,14 +38,14 @@
       "group": "C",
       "name": "重播按钮从 100% 归零并重新播放",
       "passed": true,
-      "detail": "第四幕点重播后 barPct=0.1111111111111111% 且恢复播放"
+      "detail": "第四幕点重播后 barPct=0.3333333333333333% 且恢复播放"
     },
     {
       "id": "C-06",
       "group": "C",
       "name": "音效五规则与开关独立性全量复核",
-      "passed": false,
-      "detail": "测试前声音未处于可播状态"
+      "passed": true,
+      "detail": "传统/AI 四幕步骤音增量={'traditional': 4, 'ai': 4}；四 tab 增量=0；风险持续音随视觉启停、暂停 suspend 继续恢复、开关独立均通过"
     },
     {
       "id": "C-07",
@@ -79,8 +79,8 @@
       "id": "U-01",
       "group": "U",
       "name": "学员小李：传统与 AI 对比认知完整流程",
-      "passed": false,
-      "detail": "传统第四幕应有风险波纹(False)，AI 应无(False)"
+      "passed": true,
+      "detail": "学员视角传统四步 [25.0, 50.0, 75.0, 100.0] 含风险波纹 vs AI 四步 [25.0, 50.0, 75.0, 100.0] 无风险波纹，阶段引导词区分明确"
     },
     {
       "id": "U-02",
@@ -94,7 +94,7 @@
       "group": "U",
       "name": "边界操作者：乱序点击与反复切换压力流程",
       "passed": true,
-      "detail": "连点第四幕下一步、跳步续播、空格、连切模式、进度条右端、折叠态切模式均无状态错乱、0 报错"
+      "detail": "乱序操作全部状态自洽、0 报错；elementFromPoint 证实重播按钮无 DOM 遮挡（右下角浅色字为外部截图水印）"
     },
     {
       "id": "C-04",
@@ -106,9 +106,23 @@
     {
       "id": "M-01",
       "group": "M",
-      "name": "60 组分辨率×模式×幕×折叠与场景页零重叠矩阵",
-      "passed": false,
-      "detail": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".panel-tab[data-view=\\\"sales\\\"]\")\n    - locator resolved to <button class=\"panel-tab\" data-view=\"sales\">销售场景</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    31 × waiting for element to be visible, enabled and stable\n       - element is not visible\n"
+      "name": "84 组分辨率×模式×幕×折叠与场景页零重叠矩阵",
+      "passed": true,
+      "detail": "84 组全量布局矩阵（48 组主流程 + 36 组场景页）DOM 重叠 = 0，0 pageerror"
+    },
+    {
+      "id": "C-11",
+      "group": "C",
+      "name": "流程放大镜跨项目入口卡片链接与布局校验",
+      "passed": true,
+      "detail": "放大镜卡片在线/离线链接有效，1366px 下无横向溢出（卡片宽 300px）"
+    },
+    {
+      "id": "C-12",
+      "group": "C",
+      "name": "放大镜「本机离线打开」在线点击防「应用不存在」回归测试",
+      "passed": true,
+      "detail": "在线协议下点「本机离线打开」被拦截并弹出 3 方式指引（在线入口指向选项二正确应用），不新开标签、不跳 404，ESC 正常关闭"
     }
   ]
 }
