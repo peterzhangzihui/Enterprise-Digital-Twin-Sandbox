@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3D 数字孪生教学沙盘创作 SOP 与规范 V1.0</title>
+<title>3D 数字孪生教学沙盘创作 SOP 与规范 V1.0.1</title>
 <style>
 :root{--bg:#0b1522;--panel:#101e30;--text:#1c2b3a;--muted:#5c7083;--accent:#0891b2;--border:#e2e8f0;--soft:#f4f8fb}
 *{box-sizing:border-box}
@@ -40,7 +40,7 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 </head>
 <body>
 <header class="topbar">
-  <div class="t1">3D 数字孪生教学沙盘创作 SOP 与规范 · V1.0</div>
+  <div class="t1">3D 数字孪生教学沙盘创作 SOP 与规范 · V1.0.1</div>
   <div class="t2">《一张订单的两种旅程》v0.1.0 → v1.0.0 实战沉淀 · 单文件离线可用</div>
 </header>
 <div class="layout">
@@ -79,7 +79,7 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 <a class="toc-h2" href="#9" data-target="9">9. 常见坑与排障速查表</a>
 <a class="toc-h2" href="#10" data-target="10">10. 调试与测试接口约定（建议新项目保留）</a>
 <a class="toc-h2" href="#a-prompt" data-target="a-prompt">附录 A：新项目一键启动 Prompt 模板（可直接复制改括号）</a></nav>
-  <main class="content" id="docBody"><h1 id="3d-sop-v10">3D 数字孪生教学沙盘创作 SOP 与规范（V1.0）</h1>
+  <main class="content" id="docBody"><h1 id="3d-sop-v10">3D 数字孪生教学沙盘创作 SOP 与规范（V1.0.1）</h1>
 <blockquote>
 <p><strong>适用对象</strong>：用豆包 / AI Agent 开发面向企业培训、课堂讲解、业务对比演示的 3D 数字孪生沙盘、多 Agent 指挥中心、3D 流程演示网页。
 <strong>沉淀来源</strong>：《一张订单的两种旅程》3D 沙盘从 <code>v0.1.0</code> 迭代到 <code>v1.0.0</code> 的完整实测经验（十余轮真实课堂视角反馈与逐条自动化验证）。
@@ -458,6 +458,11 @@ hr{border:0;border-top:1px solid #e5edf4;margin:28px 0}
 <td><code>node --check</code> 定位，永远从干净快照恢复并用唯一字符串替换</td>
 </tr>
 <tr>
+<td>手册正文滚轮下滑后自动回顶</td>
+<td>目录高亮调用 <code>scrollIntoView()</code>，连带滚动正文所在页面</td>
+<td>只修改目录容器自身的 <code>scrollTop</code>，正文滚动与目录高亮彻底解耦</td>
+</tr>
+<tr>
 <td>GitHub 推代码权限失败/Key 名混乱</td>
 <td>把云电脑推送的 Key 误标为 Neo-Stock；Key 页面无 Edit</td>
 <td>用云电脑公钥重建并命名 <code>Doubao(云端电脑)</code>，<code>ssh -T</code> + <code>push --dry-run</code> 验证</td>
@@ -496,7 +501,7 @@ window.__bgmState = ()=&gt;({ on:bgmOn, ctxState:bgmCtx?bgmCtx.state:null, step:
 <script>
 const links=[...document.querySelectorAll('#tocNav a')];
 const map=new Map(links.map(a=>[a.dataset.target,a]));
-const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('active'));const a=map.get(e.target.id);if(a){a.classList.add('active');a.scrollIntoView({block:'nearest'})}}})},{rootMargin:'-70px 0px -70% 0px'});
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('active'));const a=map.get(e.target.id);if(a){a.classList.add('active');{const nav=document.querySelector('#tocNav');const nr=nav.getBoundingClientRect(),ar=a.getBoundingClientRect();if(ar.top<nr.top+8)nav.scrollTop+=ar.top-nr.top-8;else if(ar.bottom>nr.bottom-8)nav.scrollTop+=ar.bottom-nr.bottom+8}}}})},{rootMargin:'-70px 0px -70% 0px'});
 document.querySelectorAll('#docBody h2,#docBody h3').forEach(h=>obs.observe(h));
 </script>
 </body>
