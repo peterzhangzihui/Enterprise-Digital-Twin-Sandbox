@@ -2,638 +2,251 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3D 数字孪生项目执行档案与成果管理看板</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D 创作项目 · 执行档案与成果管理看板（v2 更新版）</title>
 <style>
-:root{--bg:#07111e;--bg2:#0b1727;--card:#0e1d31;--card2:#12243c;--line:rgba(139,185,215,.16);--text:#e8f2fa;--muted:#8ea9bf;--cyan:#2bb5f5;--teal:#39d6c0;--gold:#ffbf5e;--red:#ff6b6b;--green:#4ade80}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:78px}
-body{background:radial-gradient(1200px 600px at 20% -10%,rgba(43,181,245,.12),transparent 60%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14.5px;line-height:1.65}
-a{color:var(--cyan);text-decoration:none}
-code{font-family:Consolas,"SF Mono",Monaco,monospace;font-size:12.5px;background:rgba(43,181,245,.09);color:#bfe6ff;padding:2px 6px;border-radius:5px;word-break:break-all}
-.topnav{position:sticky;top:0;z-index:50;background:rgba(7,17,30,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav-in{max-width:1440px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;white-space:nowrap}
-.brand-ico{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,rgba(43,181,245,.25),rgba(255,191,94,.2));border:1px solid rgba(43,181,245,.45);display:grid;place-items:center;color:var(--cyan);font-size:15px}
-.nav-links{display:flex;gap:4px;flex-wrap:wrap;flex:1}
-.nav-links a{padding:6px 11px;border-radius:7px;color:var(--muted);font-size:13.5px;transition:.2s}
-.nav-links a:hover,.nav-links a.active{color:var(--text);background:rgba(43,181,245,.14)}
-.search-box{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6px 11px}
-.search-box input{background:none;border:none;outline:none;color:var(--text);width:175px;font-size:13px}
-.wrap{max-width:1440px;margin:0 auto;padding:30px 28px 70px}
-section{margin-bottom:46px}
-.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:stretch;margin-bottom:24px}
-.hero-card{background:linear-gradient(135deg,rgba(18,36,60,.95),rgba(11,23,39,.95));border:1px solid rgba(43,181,245,.25);border-radius:16px;padding:28px 30px;position:relative;overflow:hidden}
-.eyebrow{font-size:12px;letter-spacing:2px;color:var(--cyan);font-weight:600;margin-bottom:10px}
-h1{font-size:30px;line-height:1.3;margin-bottom:12px;letter-spacing:.5px}
-.hero-sub{color:var(--muted);font-size:14.5px;max-width:780px}
-.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.chip{padding:4px 11px;border-radius:99px;font-size:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#c7dcee}
-.chip.ok{border-color:rgba(74,222,128,.3);color:#86efac;background:rgba(74,222,128,.08)}
-.chip.gold{border-color:rgba(255,191,94,.35);color:var(--gold);background:rgba(255,191,94,.08)}
-.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px;display:flex;flex-direction:column;justify-content:space-between}
-.kpi .num{font-size:26px;font-weight:800;color:var(--cyan);margin-bottom:4px}
-.kpi:nth-child(2) .num{color:var(--gold)}.kpi:nth-child(3) .num{color:var(--teal)}.kpi:nth-child(4) .num{color:#a5b4fc}
-.kpi .lbl{font-size:13.5px;font-weight:600}
-.kpi .sub{font-size:12px;color:var(--muted);margin-top:4px}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
-h2{font-size:21px;display:flex;align-items:center;gap:10px}
-h2:before{content:"";width:4px;height:20px;border-radius:2px;background:var(--cyan);display:inline-block}
-.sec-desc{color:var(--muted);font-size:13px}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .2s}
-.card:hover{border-color:rgba(43,181,245,.35)}
-.card h3{font-size:16.5px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.badge{font-size:11px;padding:2px 8px;border-radius:6px;background:rgba(43,181,245,.14);color:var(--cyan);white-space:nowrap;font-weight:600}
-.badge.b-green{background:rgba(74,222,128,.14);color:#86efac}
-.badge.b-gold{background:rgba(255,191,94,.16);color:var(--gold)}
-.badge.b-purple{background:rgba(165,180,252,.15);color:#a5b4fc}
+:root{--bg:#f4f7fb;--card:#fff;--ink:#0f172a;--muted:#5b6b7f;--line:#e2e8f0;--blue:#1d4ed8;--cyan:#0e7490;--gold:#b45309;--green:#15803d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",-apple-system,sans-serif;line-height:1.65;font-size:14px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(15,23,42,.04)}
+.topbar-in{max-width:1160px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:16px;color:var(--ink)}
+.brand span{color:var(--blue);margin-right:6px}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{text-decoration:none;color:#334155;font-size:13px;font-weight:600;padding:6px 11px;border-radius:8px;background:#f1f5f9}
+.nav a:hover{background:#dbeafe;color:var(--blue)}
+.wrap{max-width:1160px;margin:0 auto;padding:28px 24px 64px}
+.hero{background:linear-gradient(135deg,#0f172a,#1e3a5f);color:#f8fafc;border-radius:18px;padding:26px 28px;margin-bottom:26px}
+.hero h1{margin:0 0 10px;font-size:25px}
+.hero p{margin:0;color:#cbd5e1;font-size:14px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.3)}
+.tag.green{background:rgba(74,222,128,.14);color:#86efac;border-color:rgba(74,222,128,.3)}
+.tag.gold{background:rgba(251,191,36,.15);color:#fcd34d;border-color:rgba(251,191,36,.3)}
+h2{font-size:20px;margin:34px 0 14px;scroll-margin-top:76px;padding-left:12px;border-left:4px solid var(--blue)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 2px 8px rgba(15,23,42,.03)}
+.card h3{margin:0 0 8px;font-size:17px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.p-green{background:#dcfce7;color:var(--green)}
+.p-blue{background:#dbeafe;color:var(--blue)}
+.p-gray{background:#f1f5f9;color:#64748b}
+.muted{color:var(--muted);font-size:13px}
 .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;border:1px solid rgba(43,181,245,.35);background:rgba(43,181,245,.13);color:#d9f2ff;transition:.15s;text-decoration:none}
-.btn:hover{background:rgba(43,181,245,.25)}
-.btn.primary{background:var(--cyan);color:#041320;border-color:var(--cyan)}
-.btn.primary:hover{filter:brightness(1.1)}
-.btn.ghost{background:transparent;color:#c5d8e8;border-color:var(--line)}
-.meta-line{font-size:12.5px;color:var(--muted);margin-top:8px;word-break:break-all}
-ul.clean{list-style:none;margin-top:8px}
-ul.clean li{position:relative;padding-left:15px;margin-bottom:5px;color:#cfe0ee;font-size:13.5px}
-ul.clean li:before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--cyan)}
-ul.clean.gold li:before{background:var(--gold)}
-ul.clean.red li:before{background:var(--red)}
-/* Flow timeline */
-.stages{display:flex;flex-direction:column;gap:14px}
-.stage-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;display:grid;grid-template-columns:230px 1fr;gap:22px}
-.stage-left{border-right:1px solid var(--line);padding-right:18px}
-.stage-left .s-num{font-size:12px;color:var(--cyan);font-weight:700;letter-spacing:1px}
-.stage-left h3{font-size:17px;margin:6px 0 8px}
-.stage-right{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.s-block h4{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
-.s-block p,.s-block li{font-size:13.5px;color:#d2e3f0}
-.s-block ul{list-style:none}
-.s-block li{padding-left:11px;position:relative;margin-bottom:4px}
-.s-block li:before{content:"·";position:absolute;left:0;color:var(--cyan)}
-/* Gallery */
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.shot-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.shot-card.wide{grid-column:span 2}
-.shot-wrap{position:relative;background:#050c16;overflow:hidden;cursor:zoom-in;aspect-ratio:16/9}
-.shot-wrap img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .3s}
-.shot-wrap:hover img{transform:scale(1.02)}
-.shot-cap{padding:14px 18px}
-.shot-cap h3{font-size:15.5px;margin-bottom:4px}
-.shot-cap p{font-size:13px;color:var(--muted)}
-/* Table */
-.table-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
-.count-pill{font-size:12px;color:var(--muted)}
-.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-table{width:100%;border-collapse:collapse;min-width:980px}
-th{text-align:left;padding:12px 14px;font-size:12.5px;color:var(--muted);font-weight:600;background:rgba(255,255,255,.03);border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:12px 14px;border-bottom:1px solid rgba(139,185,215,.08);vertical-align:top;font-size:13px}
+a.btn,button.btn{display:inline-block;text-decoration:none;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:#fff;color:#1e293b;cursor:pointer;font-family:inherit}
+a.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+a.btn:hover{border-color:var(--blue)}
+.flow{display:flex;align-items:stretch;justify-content:center;gap:12px;flex-wrap:wrap;margin:8px 0}
+.flow-box{flex:1;min-width:220px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:14px}
+.flow-box.gold{background:#fffbeb;border-color:#fde68a}
+.arrow{align-self:center;font-size:22px;color:#64748b;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f8fafc;color:#475569;font-weight:700}
 tr:last-child td{border-bottom:none}
-tr.vrow:hover td{background:rgba(43,181,245,.04)}
-.tag-pill{display:inline-block;padding:3px 10px;border-radius:7px;background:rgba(43,181,245,.15);color:var(--cyan);font-weight:700;font-size:12.5px;white-space:nowrap}
-.tag-pill.pill-gold{background:rgba(255,191,94,.16);color:var(--gold)}
-.td-desc{min-width:320px}
-.td-snap{min-width:230px}
-.td-snap code{display:block;margin-bottom:6px;background:none;padding:0;color:#9ec2da}
-.mini-btn{display:inline-flex;padding:3px 9px;border-radius:6px;font-size:11.5px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#cde3f3;cursor:pointer;text-decoration:none}
-.mini-btn:hover{border-color:var(--cyan);color:var(--cyan)}
-/* Spec accordion */
-.spec-item{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
-.spec-btn{width:100%;text-align:left;background:none;border:none;color:var(--text);padding:15px 20px;font-size:15px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.spec-btn:hover{background:rgba(255,255,255,.02)}
-.spec-btn .arr{color:var(--cyan);transition:transform .2s;font-size:13px}
-.spec-item.open .spec-btn .arr{transform:rotate(90deg)}
-.spec-body{display:none;padding:0 20px 18px;border-top:1px solid rgba(139,185,215,.08)}
-.spec-item.open .spec-body{display:block}
-pre.cmd{background:#060d18;border:1px solid rgba(139,185,215,.14);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:12.5px;color:#bfe6ff;margin-top:10px;line-height:1.7;position:relative;white-space:pre-wrap;word-break:break-all}
-.spec-searchable.hidden-by-filter{display:none}
-tr.vrow.hidden-by-filter{display:none}
-/* Roadmap checklist */
-.chk{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:rgba(255,255,255,.02);cursor:pointer;transition:.15s}
-.chk:hover{border-color:rgba(43,181,245,.35)}
-.chk input{margin-top:4px;width:16px;height:16px;accent-color:var(--cyan);flex-shrink:0}
-.chk .ct{font-weight:600;font-size:14px}
-.chk .cd{font-size:12.5px;color:var(--muted)}
-.chk.done{opacity:.62}
-.chk.done .ct{text-decoration:line-through}
-.tree{font-family:Consolas,monospace;font-size:12.5px;color:#b9d6ea;line-height:1.8;background:#060d18;border:1px solid var(--line);border-radius:10px;padding:14px 16px;white-space:pre;overflow-x:auto}
-.footer{text-align:center;color:var(--muted);font-size:12.5px;padding-top:20px;border-top:1px solid var(--line)}
-#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:#14304d;border:1px solid var(--cyan);color:#e6f7ff;padding:10px 20px;border-radius:10px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.lightbox{position:fixed;inset:0;background:rgba(3,8,16,.9);z-index:150;display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
-.lightbox.open{display:flex}
-.lightbox img{max-width:96vw;max-height:92vh;border-radius:10px;border:1px solid rgba(43,181,245,.4)}
-.back-top{position:fixed;right:24px;bottom:24px;z-index:40;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(14,29,49,.92);color:var(--cyan);cursor:pointer;display:none;font-size:18px}
-.back-top.show{display:block}
-@media(max-width:1100px){.hero{grid-template-columns:1fr}.grid-3{grid-template-columns:repeat(2,1fr)}.stage-card{grid-template-columns:1fr}.stage-left{border-right:none;border-bottom:1px solid var(--line);padding-bottom:10px}.stage-right{grid-template-columns:1fr}}
-@media(max-width:720px){.grid-3,.grid-2,.gallery{grid-template-columns:1fr}.shot-card.wide{grid-column:auto}.nav-in{padding:10px 14px}.wrap{padding:20px 14px 50px}h1{font-size:23px}.search-box input{width:120px}}
-
-.card,.kpi,.hero-card,.stage-card,.shot-card{min-width:0}
-@media(max-width:720px){.kpi-grid{grid-template-columns:1fr 1fr;gap:9px}.kpi{padding:13px 12px}.kpi .num{font-size:21px}.hero-card{padding:20px 18px}.nav-links{gap:2px}.nav-links a{padding:5px 7px;font-size:12.5px}}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+code{font-family:Consolas,monospace;font-size:12.5px;background:#f1f5f9;padding:2px 6px;border-radius:5px;color:#1e3a8a}
+.tree{font-family:Consolas,monospace;font-size:12.5px;background:#0f172a;color:#e2e8f0;padding:16px 18px;border-radius:12px;overflow-x:auto;line-height:1.75;white-space:pre}
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.check-item:last-child{border-bottom:none}
+.check-item input{margin-top:4px;width:16px;height:16px}
+.check-item.done span{color:#94a3b8;text-decoration:line-through}
+.footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
 </style>
 </head>
-<body id="top">
-<nav class="topnav">
-  <div class="nav-in">
-    <div class="brand"><span class="brand-ico">◈</span>3D 创作项目 · 执行档案与管理</div>
-    <div class="nav-links">
-      <a href="#overview" class="active">总览入口</a>
-      <a href="#process">执行流程</a>
-      <a href="#effects">效果对比</a>
-      <a href="#versions">版本管理</a>
-      <a href="#specs">规范红线</a>
-      <a href="#roadmap">后续计划</a>
-    </div>
-    <label class="search-box">🔍 <input id="globalSearch" type="text" placeholder="搜索版本/规范，如：音效"></label>
+<body>
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span>◈</span>3D 创作项目 · 执行档案与管理看板</div>
+    <nav class="nav">
+      <a href="#sec-overview">① 总览入口</a>
+      <a href="#sec-roadmap">② 分阶段路线</a>
+      <a href="#sec-versions">③ Git 与版本</a>
+      <a href="#sec-sop">④ SOP 与技能</a>
+      <a href="#sec-local">⑤ 本机归档与测试</a>
+    </nav>
   </div>
-</nav>
-
+</div>
 <div class="wrap">
-  <!-- ===== 总览 ===== -->
-  <section id="overview">
-    <div class="hero">
-      <div class="hero-card">
-        <div class="eyebrow">PROJECT ARCHIVE · 企业 AI 培训 3D 可视化系列</div>
-        <h1>从「一张订单」到「多 Agent 指挥中心」<br>全过程复盘、成果入口与复用资产库</h1>
-        <p class="hero-sub">选项一《一张订单的两种旅程》已完成 <b style="color:var(--gold)">v1.0.0</b> 正式定稿并封存；10 章创作 SOP 已沉淀为在线手册、离线文件与可自动命中的技能；选项二《月度经营诊断指挥中心》已完成方向拍板与 <b style="color:var(--cyan)">o2-v0.1.0</b> 视觉小样，当前处于<b>小样待你验收</b>阶段。</p>
-        <div class="hero-meta">
-          <span class="chip ok">选项一已定稿冻结 · tag v1.0.0</span>
-          <span class="chip ok">SOP V1.0 三端交付 + 技能化</span>
-          <span class="chip gold">选项二 o2-v0.1.0 小样待确认</span>
-          <span class="chip">12 个 Git tag 已全部推送远端</span>
-        </div>
-      </div>
-      <div class="kpi-grid">
-        <div class="kpi"><div class="num">v1.0.0</div><div class="lbl">选项一正式基线</div><div class="sub">对应提交 9650bbe · 线上与定稿代码一致</div></div>
-        <div class="kpi"><div class="num">12 个</div><div class="lbl">Git 版本标签</div><div class="sub">选项一 v0.1.0～v1.0.0 + 选项二 o2-v0.1.0</div></div>
-        <div class="kpi"><div class="num">10 章</div><div class="lbl">创作 SOP + 附录 A</div><div class="sub">MD / 离线 HTML / 在线页 + 用户级技能</div></div>
-        <div class="kpi"><div class="num">o2-v0.1.0</div><div class="lbl">选项二视觉小样</div><div class="sub">提交 77a10b2 · 5+1 席位环形大厅</div></div>
-      </div>
+  <div class="hero">
+    <h1>从「一张订单」到「多 Agent 指挥中心」—— 当前成果与资产总账</h1>
+    <p>最近核验更新：2026-12-30 ｜ 数据依据：两独立 GitHub 仓库远端提交/标签实测、离线 Playwright 测试报告与线上发布回执。本页纯离线可用。</p>
+    <div class="tags">
+      <span class="tag green">选项一 v1.1.0 已上线</span>
+      <span class="tag green">选项二 v1.0.0 正式定稿</span>
+      <span class="tag green">SOP V2.0.0 三端技能同步</span>
+      <span class="tag">选项一 ↔ 选项二 双向放大镜串联</span>
+      <span class="tag gold">阶段二真模型 API 尚未开工</span>
     </div>
+  </div>
 
-    <div class="sec-head">
-      <h2>核心成果与在线入口</h2>
-      <span class="sec-desc">点击「在线打开」直接跳转（新窗口）；「复制路径」可将云电脑本地路径复制到剪贴板</span>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <h3>选项一：一张订单的两种旅程 <span class="badge b-green">线上运行中</span></h3>
-        <p style="font-size:13px;color:var(--muted)">500 台智能设备订单交付沙盘：传统模式 vs AI 赋能模式四幕对比、双模式步骤音与风险提示音、右栏折叠/拖拽调宽。</p>
-        <div class="meta-line">app_id：<code>app_17mya26x4yc</code></div>
-        <div class="meta-line">线上内容 = v0.9.0（与 v1.0.0 字节一致）· 更新后请按 Ctrl+F5</div>
-        <div class="btn-row">
-          <a class="btn primary" href="https://4kgfdfw38t2jc.doubao.link/app/app_17mya26x4yc" target="_blank" rel="noopener">在线打开 ↗</a>
-          <button class="btn ghost" data-copy="/home/user/Doubao/chats/38462718809536770/一张订单的两种旅程-MVP.html">复制定稿路径</button>
-          <button class="btn ghost" data-copy="https://4kgfdfw38t2jc.doubao.link/app/app_17mya26x4yc">复制链接</button>
-        </div>
-      </div>
-      <div class="card">
-        <h3>SOP 创作规范手册 <span class="badge b-green">V1.0 已发布</span></h3>
-        <p style="font-size:13px;color:var(--muted)">10 章正文 + 附录 A（常见坑速查、测试钩子、可复制的新项目启动 Prompt）。在线页带吸顶目录与滚动高亮。</p>
-        <div class="meta-line">app_id：<code>app_17mya2n3x24</code></div>
-        <div class="meta-line">云电脑用户级技能：<code>sandbox-3d-sop</code>（仅云电脑生效）</div>
-        <div class="btn-row">
-          <a class="btn primary" href="https://4kgfdfw38t2jc.doubao.link/app/app_17mya2n3x24" target="_blank" rel="noopener">在线打开 ↗</a>
-          <button class="btn ghost" data-copy="/home/user/Doubao/chats/38462718809536770/3D数字孪生沙盘创作SOP与规范-V1.0.md">复制 MD 路径</button>
-          <button class="btn ghost" data-copy="/home/user/Doubao/chats/38462718809536770/3D数字孪生沙盘创作SOP与规范-V1.0.html">复制 HTML 路径</button>
-        </div>
-      </div>
-      <div class="card">
-        <h3>选项二：月度经营诊断指挥中心 <span class="badge b-gold">小样待确认</span></h3>
-        <p style="font-size:13px;color:var(--muted)">环形未来指挥大厅 + 后方金色主管席 + 5 职能专员席位；点击席位/铭牌看右栏详情，四幕步进预览，折叠面板放大。</p>
-        <div class="meta-line">app_id：<code>app_17mybhwejzf</code>（独立应用，不影响选项一与 SOP）</div>
-        <div class="meta-line">版本标签：<code>o2-v0.1.0</code> · 提交 <code>77a10b2</code></div>
-        <div class="btn-row">
-          <a class="btn primary" href="https://4kgfdfw38t2jc.doubao.link/app/app_17mybhwejzf" target="_blank" rel="noopener">在线打开 ↗</a>
-          <button class="btn ghost" data-copy="/home/user/Doubao/chats/38462718809536770/option2-multi-agent/多Agent经营诊断指挥中心-MVP.html">复制工作文件路径</button>
-          <button class="btn ghost" data-copy="https://4kgfdfw38t2jc.doubao.link/app/app_17mybhwejzf">复制链接</button>
-        </div>
-      </div>
-      <div class="card">
-        <h3>GitHub 代码仓库 <span class="badge">SSH 免密推送已打通</span></h3>
-        <p style="font-size:13px;color:var(--muted)">统一仓库 <code>Enterprise-Digital-Twin-Sandbox</code>：选项一在根目录，选项二在 <code>option2-multi-agent/</code> 子目录，共用一条推送链路。</p>
-        <div class="meta-line">SSH Key 标题：<code>Doubao(云端电脑)</code> · 认证账号 <code>peterzhangzihui</code></div>
-        <div class="btn-row">
-          <a class="btn primary" href="https://github.com/peterzhangzihui/Enterprise-Digital-Twin-Sandbox" target="_blank" rel="noopener">打开仓库 ↗</a>
-          <a class="btn ghost link-btn" href="https://github.com/peterzhangzihui/Enterprise-Digital-Twin-Sandbox/tags" target="_blank" rel="noopener">Tags 列表 ↗</a>
-          <button class="btn ghost" data-copy="/home/user/Doubao/chats/38462718809536770">复制本地仓库路径</button>
-        </div>
-      </div>
-      <div class="card">
-        <h3>云电脑技能与文件目录 <span class="badge b-purple">资产位置</span></h3>
-        <p style="font-size:13px;color:var(--muted)">技能文件仅存于云电脑文件系统，台式机 Neo-Stock / 笔记本 Lenovo-Neo 不自动共享；历史快照全部在 <code>versions/</code> 中。</p>
-        <div class="meta-line">技能目录：<code>/home/user/.doubao/agent_mode/workspace/.user_skills/sandbox-3d-sop/</code></div>
-        <div class="btn-row">
-          <button class="btn ghost" data-copy="/home/user/.doubao/agent_mode/workspace/.user_skills/sandbox-3d-sop/">复制技能目录</button>
-          <button class="btn ghost" data-copy="/home/user/Doubao/chats/38462718809536770/versions/">复制选项一快照目录</button>
-        </div>
-      </div>
-      <div class="card">
-        <h3>本看板说明 <span class="badge b-green">实测生成</span></h3>
-        <p style="font-size:13px;color:var(--muted)">数据取自真实 Git 提交/tag、发布回执与 Playwright 离线实测截图。文字与交互完全离线可用；页面内嵌效果图为平台托管图床，联网查看。</p>
-        <div class="meta-line">本看板 app_id：<code>app_17mya7nz6uh</code>（独立应用）</div>
-        <div class="btn-row">
-          <button class="btn ghost" data-copy="/home/user/Doubao/chats/38462718809536770/3D数字孪生项目执行档案与成果管理.html">复制本页本地路径</button>
-          <button class="btn ghost" data-copy="https://4kgfdfw38t2jc.doubao.link/app/app_17mya7nz6uh">复制看板链接</button>
-          <button class="btn ghost" id="resetChecksBtn">重置验收勾选</button>
-        </div>
+  <h2 id="sec-overview">① 核心成果与在线入口</h2>
+  <div class="grid3">
+    <div class="card">
+      <h3>一张订单的两种旅程 <span class="pill p-green">v1.1.0</span></h3>
+      <div class="muted">选项一 · 企业 AI 转型 3D 数字孪生沙盘。基于你的 v1.0.1 新增右栏「流程放大镜」入口，四步进度 100%、恢复折叠与拖拽逻辑与全量回归均保留。</div>
+      <div class="btn-row">
+        <a class="btn primary" href="https://4kgfdfw38t2jc.doubao.link/app/app_17mya26x4yc" target="_blank" rel="noopener">打开在线沙盘 ↗</a>
+        <a class="btn" href="https://github.com/peterzhangzihui/Enterprise-Digital-Twin-Sandbox" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a class="btn" href="https://github.com/peterzhangzihui/Enterprise-Digital-Twin-Sandbox/tree/v1.1.0" target="_blank" rel="noopener">v1.1.0 标签 ↗</a>
+        <button class="btn" data-copy="https://4kgfdfw38t2jc.doubao.link/app/app_17mya26x4yc">复制在线网址</button>
       </div>
     </div>
-  </section>
+    <div class="card">
+      <h3>多 Agent 经营诊断指挥中心 <span class="pill p-green">v1.0.0 定稿</span></h3>
+      <div class="muted">选项二 · 独立项目管理与版本号。传统人像/人工月会 vs AI 机器人/指挥中心四步汇聚对比，右栏底部「全景视角」可一键返回订单沙盘。</div>
+      <div class="btn-row">
+        <a class="btn primary" href="https://4kgfdfw38t2jc.doubao.link/app/app_17mybhwejzf" target="_blank" rel="noopener">打开在线指挥中心 ↗</a>
+        <a class="btn" href="https://github.com/peterzhangzihui/Multi-Agent-Management-Command-Center" target="_blank" rel="noopener">GitHub 独立仓库 ↗</a>
+        <a class="btn" href="https://github.com/peterzhangzihui/Multi-Agent-Management-Command-Center/tree/v1.0.0" target="_blank" rel="noopener">v1.0.0 定稿标签 ↗</a>
+        <button class="btn" data-copy="https://4kgfdfw38t2jc.doubao.link/app/app_17mybhwejzf">复制在线网址</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>3D创作SOP与规范 <span class="pill p-blue">V2.0.0</span></h3>
+      <div class="muted">由原《3D数字孪生沙盘创作SOP与规范 V1.0》更名升级，同时覆盖数字孪生沙盘与多 Agent 指挥中心两类项目，含版本管理章节。</div>
+      <div class="btn-row">
+        <a class="btn primary" href="https://4kgfdfw38t2jc.doubao.link/app/app_17mya2n3x24" target="_blank" rel="noopener">打开 SOP 在线手册 ↗</a>
+        <a class="btn" href="https://github.com/peterzhangzihui/Enterprise-Digital-Twin-Sandbox/tree/sop-v2.0.0" target="_blank" rel="noopener">sop-v2.0.0 标签 ↗</a>
+        <button class="btn" data-copy="https://4kgfdfw38t2jc.doubao.link/app/app_17mya2n3x24">复制在线网址</button>
+      </div>
+    </div>
+  </div>
 
-  <!-- ===== 执行流程 ===== -->
-  <section id="process">
-    <div class="sec-head"><h2>项目执行全流程复盘</h2><span class="sec-desc">从需求对齐、小样迭代到定稿收尾、资产复用与第二作启动的 6 个阶段</span></div>
-    <div class="stages">
-      <div class="stage-card">
-        <div class="stage-left"><div class="s-num">STAGE 00 · v0.1.0</div><h3>小样先行与核心确认</h3><span class="badge">提交 a817ac8</span></div>
-        <div class="stage-right">
-          <div class="s-block"><h4>目标与动作</h4><ul><li>先对齐唯一核心：500 台订单、原交期 10 天、提前 2 天交付</li><li>先出轻量 3D 视觉小样确认故事主线与视角，再扩正式沙盘</li></ul></div>
-          <div class="s-block"><h4>关键经验</h4><ul><li>先立骨架后长肉：空间构图与叙事确认前不做复杂动画</li><li>单文件内嵌 Three.js r160，保证离线双击即可演示</li></ul></div>
-          <div class="s-block"><h4>阶段结果</h4><p>视觉方向一次拍板通过，形成后续所有版本的地基；保留 <code>versions/</code> 基线快照机制。</p></div>
-        </div>
-      </div>
-      <div class="stage-card">
-        <div class="stage-left"><div class="s-num">STAGE 01 · v0.2～v0.6.1</div><h3>视觉降噪与标注体系</h3><span class="badge">7 个迭代版本</span></div>
-        <div class="stage-right">
-          <div class="s-block"><h4>解决的痛点</h4><ul><li>建筑同色难区分、字体位图缩放模糊加粗</li><li>标签挤成一团、引线交叉且端点落在空地</li><li>十字支路横穿生产楼；步骤卡与任务包分不清</li><li>场景页与流程页控件/信息互相干扰</li></ul></div>
-          <div class="s-block"><h4>定稿方案</h4><ul><li>原生 DOM 文字 + 低饱和多色建筑 + 雾灰白地面</li><li>三类标注强区分：灰蓝虚线铭牌 / 统一青蓝 #2bb5f5 步骤卡 / 亮金 #ffbf5e 任务包固定槽位</li><li>引线端点挂楼体 Object3D；标签可拖动记忆+自动避碰+交叉规避</li><li>十字支路移至 x=3.45 避开生产楼；场景页保持当前模式原地对比，效率表放右栏提示词上方</li></ul></div>
-          <div class="s-block"><h4>验收结果</h4><p>三类标注一眼可辨，图例同步说明业务含义；建筑铭牌不压屋顶、移动包裹说明框不抖动。</p></div>
-        </div>
-      </div>
-      <div class="stage-card">
-        <div class="stage-left"><div class="s-num">STAGE 02 · v0.7～v0.8</div><h3>顶栏定式、折叠与拖拽</h3><span class="badge">SSH 链路打通</span></div>
-        <div class="stage-right">
-          <div class="s-block"><h4>需求与动作</h4><ul><li>主标题严格居中、左侧改为「制造业数字孪生沙盘（AI提效版）· MVP」</li><li>去英文眉题；语义化「金色包裹+橙色弯路+青色快线」双路径图标替换无意义加号</li><li>进度条放回倍率左侧同行并加粗到 16px</li><li>右栏一键折叠隐藏（模型相机 zoom×1.12 放大）+ 分隔条拖拽调宽（300～820px，双击复位）</li></ul></div>
-          <div class="s-block"><h4>排障与经验</h4><ul><li>用户删建 GitHub SSH Key（列表只有 Delete 无 Edit）后，用同一公钥重新 Add，云电脑 <code>ssh -T</code> 实测认证成功并推送 v0.7.0</li><li>「展开面板」按钮初放 top:88px 与「复位标签」重叠，目检后改到 top:174px 并纳入自动重叠断言</li></ul></div>
-          <div class="s-block"><h4>阶段结果</h4><p>标题居中偏差 0px；折叠后画面真正放大而非只让出空白；拖拽期间渲染尺寸实时跟随。</p></div>
-        </div>
-      </div>
-      <div class="stage-card">
-        <div class="stage-left"><div class="s-num">STAGE 03 · v0.9.0</div><h3>音效五规则与暂停联动</h3><span class="badge b-green">用户测试全通过</span></div>
-        <div class="stage-right">
-          <div class="s-block"><h4>用户定稿的 5 条规则</h4><ul><li>传统四幕步骤音保留</li><li>出现「交付风险正在累积」+ 地面红圈时持续柔和提醒，消失即停</li><li>AI 模式四幕也要有同样步骤音</li><li>点「流程讲解/销售/生产/管理」四 tab 时两模式均不响</li><li>暂停后背景音乐与风险音全停，继续才恢复</li></ul></div>
-          <div class="s-block"><h4>实现与踩坑教训</h4><ul><li>拆成两个独立 AudioContext：提示音默认开（右上角独立开关）、垫乐默认关</li><li>步骤音 60ms 防抖合并连响；捕获阶段拦截四 tab click 置静默标记（90ms 复位）</li><li>风险音 196+293.66Hz 正弦 + 0.5Hz LFO 呼吸、650Hz 低通、峰值约 0.05，严格按 riskGroup.visible 与文字显隐启停</li><li><b>重大教训</b>：补丁脚本用旧偏移量切片切坏 <code>animate()</code>；从 v0.8.0 快照恢复后改为唯一字符串精确替换（断言 count==1）+ <code>node --check</code></li></ul></div>
-          <div class="s-block"><h4>验收结果</h4><p>单步单声、AI 四步 4 声、四 tab 增量 0、风险在则响消失即停、暂停 ctx=suspended 且 riskLoop=false、继续恢复——全部断言通过。</p></div>
-        </div>
-      </div>
-      <div class="stage-card">
-        <div class="stage-left"><div class="s-num">STAGE 04 · v1.0.0</div><h3>正式收尾与 SOP 资产化</h3><span class="badge b-green">基线冻结</span></div>
-        <div class="stage-right">
-          <div class="s-block"><h4>收尾动作</h4><ul><li>冻结 v0.9.0 代码复制为 v1.0.0 定稿快照并推送 tag <code>v1.0.0</code></li><li>编写 10 章 + 附录 A SOP，生成 MD / 吸顶目录离线 HTML / 在线手册（独立应用 <code>app_17mya2n3x24</code>）</li><li>落盘用户级技能 <code>sandbox-3d-sop</code>，后续云电脑新会话自动命中</li></ul></div>
-          <div class="s-block"><h4>版本管理规则</h4><ul><li>功能/布局变化升 MINOR，文案/局部微调升 PATCH，正式验收发主版本号</li><li>选项一 tag 用 <code>vX.Y.Z</code>，选项二 tag 用 <code>o2-vX.Y.Z</code> 前缀区分</li><li>改前必先复制干净快照到 <code>versions/</code></li></ul></div>
-          <div class="s-block"><h4>阶段结果</h4><p>SOP 手册 HTML 实测：3 张规范表、35 个目录链接、无横向溢出、0 报错；已通过 GitHub 同步归档。</p></div>
-        </div>
-      </div>
-      <div class="stage-card">
-        <div class="stage-left"><div class="s-num">STAGE 05 · o2-v0.1.0</div><h3>选项二方向拍板与小样</h3><span class="badge b-gold">待小样验收</span></div>
-        <div class="stage-right">
-          <div class="s-block"><h4>四项已确认拍板</h4><ul><li>业务故事：先简单的「月度经营诊断决策」（汇聚式漏斗归因），复杂订单协同留作进阶</li><li>空间形态：环形未来指挥大厅（全息圆桌 + 后方主管席 + 前方 5 职能席位）</li><li>驱动方式：阶段一纯离线预设剧本 + 点击看 Agent 详情；完成后再加预留 API Key 的真模型模式</li><li>推进节奏：先出视觉小样确认，再分批做交互</li></ul></div>
-          <div class="s-block"><h4>小样踩坑与修复</h4><ul><li>组装时漏最外层 <code>&lt;div id="app"&gt;</code> 导致网格行约束失效、画布高度失控——补齐并给 canvas 独立 z-index 解决</li><li>相机球坐标公式笔误（z 写成 cos(theta) 使 theta=0 垂直俯视）——改为 <code>x=r·sinφ·sinθ, y=r·cosφ, z=r·sinφ·cosθ</code></li><li>全息屏柱条拆散错位——改为同一 <code>boardGroup</code> 倾斜变换统一朝向</li><li>正前方供应链铭牌压住中央圆桌——移到席位下方（prefY=+54），视角拉近至 view=13.3</li></ul></div>
-          <div class="s-block"><h4>当前实测</h4><p>3 分辨率（1912×914 / 1366×768 / 1920×1080）× 面板展开收起 × 四幕切换：标签与 UI 重叠 0、页面报错 0。</p></div>
-        </div>
-      </div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="margin-bottom:12px">双向联动关系（已完成）</h3>
+    <div class="flow">
+      <div class="flow-box"><b>选项一 · 一张订单的两种旅程（v1.1.0）</b><div class="muted">右栏「流程讲解」底部 →「流程放大镜」卡片</div><div style="font-size:12px;color:#1d4ed8;margin-top:4px">提供：在线打开指挥中心 ｜ 本机离线打开</div></div>
+      <div class="arrow">⟷</div>
+      <div class="flow-box gold"><b>选项二 · 月度经营诊断指挥中心（v1.0.0）</b><div class="muted">右栏底部 →「全景视角 · 企业沙盘联动」卡片</div><div style="font-size:12px;color:#b45309;margin-top:4px">提供：在线打开订单沙盘 ｜ 本机离线打开</div></div>
     </div>
-  </section>
+    <div class="muted">说明：在线按钮跨设备通用；「本机离线打开」在 Git 仓库目录结构、以及台式机 D:\ZLS\Documents\Douyin\3D创作 目录结构下均已分别适配并测试目标文件存在。</div>
+  </div>
 
-  <!-- ===== 效果对比 ===== -->
-  <section id="effects">
-    <div class="sec-head"><h2>实测效果图对比（点击可放大）</h2><span class="sec-desc">由本地 Playwright + Chromium SwiftShader 离线实跑渲染截取</span></div>
-    <div class="gallery">
-      <div class="shot-card">
-        <div class="shot-wrap" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RfvcbgahNo0eBLxc1yrc3TpSnMe"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RfvcbgahNo0eBLxc1yrc3TpSnMe" alt="选项一早期 v0.2.0 画面" loading="lazy"></div>
-        <div class="shot-cap"><h3>起点对照 · 早期 v0.2.0 沙盘 MVP</h3><p>早期版本已完成四幕与标签外扩雏形，后续围绕字体清晰度、引线落点、步骤卡区分度持续收敛。</p></div>
-      </div>
-      <div class="shot-card">
-        <div class="shot-wrap" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BnDKbIDwDogLomxCnK5cmrhmnnf"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BnDKbIDwDogLomxCnK5cmrhmnnf" alt="SOP 创作规范手册" loading="lazy"></div>
-        <div class="shot-cap"><h3>复用资产 · SOP 创作规范手册</h3><p>左侧吸顶目录 + 右侧正文表格与代码块，支持桌面与打印阅读；在线版与离线版均已交付。</p></div>
-      </div>
-      <div class="shot-card">
-        <div class="shot-wrap" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MNFkbwkGdocNHixmnYUcQPzonY0"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MNFkbwkGdocNHixmnYUcQPzonY0" alt="选项一 v1.0.0 传统模式第四幕" loading="lazy"></div>
-        <div class="shot-cap"><h3>定稿效果 · v1.0.0 传统模式第四幕（风险暴露）</h3><p>画面含「交付风险正在累积」警示标签与地面红色波纹，底部暂停按钮已切换为「继续」；风险存续期间柔和持续音提醒，暂停即静音。</p></div>
-      </div>
-      <div class="shot-card">
-        <div class="shot-wrap" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BG5rbM4cEoNLY1xEhUGcmpCNnEh"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BG5rbM4cEoNLY1xEhUGcmpCNnEh" alt="选项一 v1.0.0 AI 模式第四幕" loading="lazy"></div>
-        <div class="shot-cap"><h3>定稿效果 · v1.0.0 AI 赋能模式第四幕（协同决策）</h3><p>统一青蓝 ①②③④ 步骤卡、建筑胶囊铭牌、亮金任务包三类区分；AI 模式四幕步骤音与传统模式一致，右栏效率对比表位于提示词上方。</p></div>
-      </div>
-      <div class="shot-card wide">
-        <div class="shot-wrap" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GqHwbp5x7odyNhxqJtqc8ZPsnKg" style="aspect-ratio:21/9"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GqHwbp5x7odyNhxqJtqc8ZPsnKg" alt="选项二月度经营诊断指挥中心视觉小样" loading="lazy" style="object-fit:cover;object-position:center 38%"></div>
-        <div class="shot-cap"><h3>进行中 · 选项二 o2-v0.1.0 视觉小样（月度经营诊断指挥中心）</h3><p>后方高位金色主管 Agent 汇总决策，前方弧形排布销售 / 市场 / 供应链 / 财务 / 生产 5 个专员席位；中央全息圆桌展示核心异常指标，点席位看右侧详情卡。当前仅完成视觉小样，传统 vs AI 实质对比、协作气泡与音效属后续批次。</p></div>
-      </div>
-    </div>
-  </section>
+  <h2 id="sec-roadmap">② 原定分阶段路线对账</h2>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>路线层级</th><th>阶段 / 任务</th><th>状态</th><th>说明</th></tr>
+      <tr><td>3D 创作产品线三步走</td><td>第 1 步：选项一《企业AI转型 3D 数字孪生沙盘》</td><td><span class="pill p-green">已落地</span></td><td>当前 v1.1.0（主线 v1.0.0 → v1.0.1 → v1.1.0），主作品</td></tr>
+      <tr><td>3D 创作产品线三步走</td><td>第 2 步：选项二《多 Agent 指挥中心》作为选项一的流程放大镜</td><td><span class="pill p-green">本体定稿 + 已串联</span></td><td>选项二 v1.0.0 独立作品已定稿，且双向入口已互相挂接</td></tr>
+      <tr><td>3D 创作产品线三步走</td><td>第 3 步：选项三《沉浸式 3D AI 课程展厅》（认知/场景/实训/成果四区）</td><td><span class="pill p-gray">未开始</span></td><td>长期资产库，计划等前两个成熟后再做顶层容器</td></tr>
+      <tr><td>选项二内部</td><td>视觉小样 → 批次 A 四步剧本数据流 → 批次 B 双模式实质对比/音效/标签记忆</td><td><span class="pill p-green">已完成</span></td><td>v0.1.0 → v0.4.1 多轮迭代；仅“3D 场景内对话气泡”未单列（由右栏卡承担）</td></tr>
+      <tr><td>选项二内部</td><td>阶段一正式验收与冻结</td><td><span class="pill p-green">已完成 v1.0.0</span></td><td>用户确认可定稿后冻结为 v1.0.0 标签并覆盖线上应用</td></tr>
+      <tr><td>选项二内部</td><td>阶段二：预留 API Key 真模型模式（保留离线剧本）</td><td><span class="pill p-gray">未开始</span></td><td>开工前需先明确分析内容、数据来源、界面呈现位置与合规边界</td></tr>
+      <tr><td>选项二内部</td><td>远期进阶：复杂订单多 Agent 协同博弈版（改排产/改交期多轮博弈）</td><td><span class="pill p-gray">未开始</span></td><td>“先简单汇聚归因、后复杂博弈”中的后段进阶课</td></tr>
+      <tr><td>延伸想法</td><td>行业版配置化（制造业/环保/零售业只改配置不改代码）</td><td><span class="pill p-gray">未排期</span></td><td>选题方案管理台中的长期扩展设想</td></tr>
+    </table>
+  </div>
 
-  <!-- ===== 版本管理 ===== -->
-  <section id="versions">
-    <div class="sec-head"><h2>Git 版本时间线（共 12 个 tag）</h2><span class="sec-desc">全部 tag 已推送 GitHub 远端，可按上方全局搜索框或下方筛选框过滤</span></div>
-    <div class="table-tools">
-      <input id="tableFilter" type="text" placeholder="在本表中过滤版本号、关键词（如：标签 / 音效 / o2）…" style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text);width:min(460px,100%);outline:none;font-size:13px">
-      <span class="count-pill" id="filterCount">显示 12 / 12 个版本</span>
+  <h2 id="sec-versions">③ Git 仓库、远端标签与版本规则</h2>
+  <div class="grid3">
+    <div class="card">
+      <h3>仓库 1：选项一 + SOP <span class="pill p-blue">主仓库</span></h3>
+      <div class="muted">GitHub：<code>peterzhangzihui/Enterprise-Digital-Twin-Sandbox</code></div>
+      <div class="muted" style="margin-top:6px">云电脑本地路径：<code>/home/user/Doubao/chats/38462718809536770</code></div>
+      <div class="btn-row">
+        <a class="btn" href="https://github.com/peterzhangzihui/Enterprise-Digital-Twin-Sandbox/tags" target="_blank" rel="noopener">查看全部 Tags ↗</a>
+        <button class="btn" data-copy="git@github.com:peterzhangzihui/Enterprise-Digital-Twin-Sandbox.git">复制 SSH 克隆地址</button>
+      </div>
     </div>
-    <div class="table-scroll">
+    <div class="card">
+      <h3>仓库 2：选项二独立仓库 <span class="pill p-blue">独立版本</span></h3>
+      <div class="muted">GitHub：<code>peterzhangzihui/Multi-Agent-Management-Command-Center</code></div>
+      <div class="muted" style="margin-top:6px">云电脑本地路径：<code>/home/user/Doubao/chats/38462718809536770/option2-multi-agent</code></div>
+      <div class="btn-row">
+        <a class="btn" href="https://github.com/peterzhangzihui/Multi-Agent-Management-Command-Center/tags" target="_blank" rel="noopener">查看全部 Tags ↗</a>
+        <button class="btn" data-copy="git@github.com:peterzhangzihui/Multi-Agent-Management-Command-Center.git">复制 SSH 克隆地址</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>版本号约定</h3>
+      <div class="muted">• <code>0.x.y</code> 为未定稿迭代期；首次正式验收定稿统一打 <code>v1.0.0</code> 基线标签。<br>• 定稿后新增功能/交互升 MINOR（如 v1.0.1 → v1.1.0），局部修复/文案微调升 PATCH。<br>• 选项二已拆为独立仓库，标签直接用 <code>vX.Y.Z</code>，不再加 <code>o2-</code> 前缀；SOP 标签加 <code>sop-</code> 前缀区分。</div>
+    </div>
+  </div>
+  <div class="tbl-wrap" style="margin-top:14px">
+    <table>
+      <tr><th>所属</th><th>版本标签</th><th>Commit</th><th>核心内容</th></tr>
+      <tr><td>选项一</td><td><code>v1.1.0</code></td><td><code>f1e5181</code></td><td>新增“流程放大镜”联动卡直达选项二，测试 16/16（后续测试截图提交为 a79c8f1）</td></tr>
+      <tr><td>选项一</td><td><code>v1.0.1</code></td><td><code>760305d</code></td><td>用户自行下指令迭代：四步进度 100% 闭环、折叠/拖拽 JS 恢复、标签避让，15/15 通过</td></tr>
+      <tr><td>选项一</td><td><code>v1.0.0</code></td><td><code>9650bbe</code></td><td>选项一正式基线 + 首版 SOP</td></tr>
+      <tr><td>选项二</td><td><code>v1.0.0</code></td><td><code>c50d6d0</code></td><td>正式定稿冻结，新增返回选项一沙盘入口，测试 16/16 通过</td></tr>
+      <tr><td>选项二</td><td><code>v0.4.1</code></td><td><code>715be9c</code></td><td>去掉半球下方扁平圆盘与底座，测试 15/15 通过</td></tr>
+      <tr><td>选项二</td><td><code>v0.4.0</code> / <code>v0.3.0</code> / <code>v0.2.0</code></td><td><code>b4b5adb</code> 等</td><td>人像/机器人区分、按步汇聚、传统人工语义、标签持久化与音效规则</td></tr>
+      <tr><td>SOP</td><td><code>sop-v2.0.0</code></td><td><code>afa4b98</code></td><td>更名《3D创作SOP与规范 V2.0.0》，含文档版本管理章节</td></tr>
+    </table>
+  </div>
+
+  <h2 id="sec-sop">④ SOP 手册、三端技能与工程规范</h2>
+  <div class="card">
+    <div class="tbl-wrap">
       <table>
-        <thead><tr><th>Git Tag</th><th>Commit</th><th>类别</th><th>核心变更</th><th>本地版本快照（点复制）</th><th>远端</th></tr></thead>
-        <tbody id="vTbody"><tr class="vrow" data-search="o2-v0.1.0 选项二 视觉小样：环形未来指挥大厅 + 5 专员 + 1 主管席位 + 全息圆桌 + 点击 agent 看详情右栏 + 折叠拖拽调宽 多agent经营诊断指挥中心-mvp-o2-v0.1.0.html（位于 option2-multi-agent/versions/）">
-  <td><span class="tag-pill pill-gold">o2-v0.1.0</span></td>
-  <td><code>77a10b2</code></td><td>选项二</td><td class="td-desc">视觉小样：环形未来指挥大厅 + 5 专员 + 1 主管席位 + 全息圆桌 + 点击 Agent 看详情右栏 + 折叠拖拽调宽</td>
-  <td class="td-snap"><code>多Agent经营诊断指挥中心-MVP-o2-v0.1.0.html（位于 option2-multi-agent/versions/）</code><button class="mini-btn" data-copy="/home/user/Doubao/chats/38462718809536770/option2-multi-agent/versions/多Agent经营诊断指挥中心-MVP-o2-v0.1.0.html">复制路径</button></td>
-  <td><a class="mini-btn link-btn" href="https://github.com/peterzhangzihui/Enterprise-Digital-Twin-Sandbox/releases/tag/o2-v0.1.0" target="_blank" rel="noopener">GitHub ↗</a></td>
-</tr>
-<tr class="vrow" data-search="v1.0.0 选项一 正式定稿收尾：代码同 v0.9.0；新增 10 章 sop 手册（md / 离线 html / 在线页）与 sandbox-3d-sop 技能 一张订单的两种旅程-mvp-v1.0.0.html">
-  <td><span class="tag-pill pill-gold">v1.0.0</span></td>
-  <td><code>9650bbe</code></td><td>选项一</td><td class="td-desc">正式定稿收尾：代码同 v0.9.0；新增 10 章 SOP 手册（MD / 离线 HTML / 在线页）与 sandbox-3d-sop 技能</td>
-  <td class="td-snap"><code>一张订单的两种旅程-MVP-v1.0.0.html</code><button class="mini-btn" data-copy="/home/user/Doubao/chats/38462718809536770/versions/一张订单的两种旅程-MVP-v1.0.0.html">复制路径</button></td>
-  <td><a class="mini-btn link-btn" href="https://github.com/peterzhangzihui/Enterprise-Digital-Twin-Sandbox/releases/tag/v1.0.0" target="_blank" rel="noopener">GitHub ↗</a></td>
-</tr>
-<tr class="vrow" data-search="v0.9.0 音效定稿 双 audiocontext 独立控制；提示音默认开（独立于背景音乐）；ai 四幕补齐步骤音；四 tab 点击静默；交付风险持续呼吸音；暂停 suspend 全停、继续恢复 一张订单的两种旅程-mvp-v0.9.0.html">
-  <td><span class="tag-pill ">v0.9.0</span></td>
-  <td><code>5876229</code></td><td>音效定稿</td><td class="td-desc">双 AudioContext 独立控制；提示音默认开（独立于背景音乐）；AI 四幕补齐步骤音；四 tab 点击静默；交付风险持续呼吸音；暂停 suspend 全停、继续恢复</td>
-  <td class="td-snap"><code>一张订单的两种旅程-MVP-v0.9.0.html</code><button class="mini-btn" data-copy="/home/user/Doubao/chats/38462718809536770/versions/一张订单的两种旅程-MVP-v0.9.0.html">复制路径</button></td>
-  <td><a class="mini-btn link-btn" href="https://github.com/peterzhangzihui/Enterprise-Digital-Twin-Sandbox/releases/tag/v0.9.0" target="_blank" rel="noopener">GitHub ↗</a></td>
-</tr>
-<tr class="vrow" data-search="v0.8.0 界面/交互 主标题严格居中、左侧改为「制造业数字孪生沙盘（ai提效版）· mvp」；右栏一键折叠放大与分隔条拖拽调宽；初版传统风险提示音 一张订单的两种旅程-mvp-v0.8.0.html">
-  <td><span class="tag-pill ">v0.8.0</span></td>
-  <td><code>ab8d763</code></td><td>界面/交互</td><td class="td-desc">主标题严格居中、左侧改为「制造业数字孪生沙盘（AI提效版）· MVP」；右栏一键折叠放大与分隔条拖拽调宽；初版传统风险提示音</td>
-  <td class="td-snap"><code>一张订单的两种旅程-MVP-v0.8.0.html</code><button class="mini-btn" data-copy="/home/user/Doubao/chats/38462718809536770/versions/一张订单的两种旅程-MVP-v0.8.0.html">复制路径</button></td>
-  <td><a class="mini-btn link-btn" href="https://github.com/peterzhangzihui/Enterprise-Digital-Twin-Sandbox/releases/tag/v0.8.0" target="_blank" rel="noopener">GitHub ↗</a></td>
-</tr>
-<tr class="vrow" data-search="v0.7.0 界面/音频 进度条归位至倍率左侧并加粗；语义化双路径图标替换加号；去英文眉题；web audio 合成氛围垫乐（默认关）；ssh key 重建后打通云电脑推送 一张订单的两种旅程-mvp-v0.7.0.html">
-  <td><span class="tag-pill ">v0.7.0</span></td>
-  <td><code>0084c70</code></td><td>界面/音频</td><td class="td-desc">进度条归位至倍率左侧并加粗；语义化双路径图标替换加号；去英文眉题；Web Audio 合成氛围垫乐（默认关）；SSH Key 重建后打通云电脑推送</td>
-  <td class="td-snap"><code>一张订单的两种旅程-MVP-v0.7.0.html</code><button class="mini-btn" data-copy="/home/user/Doubao/chats/38462718809536770/versions/一张订单的两种旅程-MVP-v0.7.0.html">复制路径</button></td>
-  <td><a class="mini-btn link-btn" href="https://github.com/peterzhangzihui/Enterprise-Digital-Twin-Sandbox/releases/tag/v0.7.0" target="_blank" rel="noopener">GitHub ↗</a></td>
-</tr>
-<tr class="vrow" data-search="v0.6.1 细节降噪 隐藏剧情卡重复幕次小字；场景效率对比表移入右侧场景页；去除重复「教学模拟」字样 一张订单的两种旅程-mvp-v0.6.1.html">
-  <td><span class="tag-pill ">v0.6.1</span></td>
-  <td><code>1c91578</code></td><td>细节降噪</td><td class="td-desc">隐藏剧情卡重复幕次小字；场景效率对比表移入右侧场景页；去除重复「教学模拟」字样</td>
-  <td class="td-snap"><code>一张订单的两种旅程-MVP-v0.6.1.html</code><button class="mini-btn" data-copy="/home/user/Doubao/chats/38462718809536770/versions/一张订单的两种旅程-MVP-v0.6.1.html">复制路径</button></td>
-  <td><a class="mini-btn link-btn" href="https://github.com/peterzhangzihui/Enterprise-Digital-Twin-Sandbox/releases/tag/v0.6.1" target="_blank" rel="noopener">GitHub ↗</a></td>
-</tr>
-<tr class="vrow" data-search="v0.6.0 视觉规范 左上四幕写全步骤名；十字支路避让生产楼；雾灰底板提升货车粒子对比；①②③④步骤卡统一青蓝；全宽进度条与空格键控制 一张订单的两种旅程-mvp-v0.6.0.html">
-  <td><span class="tag-pill ">v0.6.0</span></td>
-  <td><code>7221b81</code></td><td>视觉规范</td><td class="td-desc">左上四幕写全步骤名；十字支路避让生产楼；雾灰底板提升货车粒子对比；①②③④步骤卡统一青蓝；全宽进度条与空格键控制</td>
-  <td class="td-snap"><code>一张订单的两种旅程-MVP-v0.6.0.html</code><button class="mini-btn" data-copy="/home/user/Doubao/chats/38462718809536770/versions/一张订单的两种旅程-MVP-v0.6.0.html">复制路径</button></td>
-  <td><a class="mini-btn link-btn" href="https://github.com/peterzhangzihui/Enterprise-Digital-Twin-Sandbox/releases/tag/v0.6.0" target="_blank" rel="noopener">GitHub ↗</a></td>
-</tr>
-<tr class="vrow" data-search="v0.5.0 标签交互 标签可拖动调位并本地记忆、复位标签；引线交叉避让；四类线区分图例；场景页播放控件隔离 一张订单的两种旅程-mvp-v0.5.0.html">
-  <td><span class="tag-pill ">v0.5.0</span></td>
-  <td><code>fa2099f</code></td><td>标签交互</td><td class="td-desc">标签可拖动调位并本地记忆、复位标签；引线交叉避让；四类线区分图例；场景页播放控件隔离</td>
-  <td class="td-snap"><code>一张订单的两种旅程-MVP-v0.5.0.html</code><button class="mini-btn" data-copy="/home/user/Doubao/chats/38462718809536770/versions/一张订单的两种旅程-MVP-v0.5.0.html">复制路径</button></td>
-  <td><a class="mini-btn link-btn" href="https://github.com/peterzhangzihui/Enterprise-Digital-Twin-Sandbox/releases/tag/v0.5.0" target="_blank" rel="noopener">GitHub ↗</a></td>
-</tr>
-<tr class="vrow" data-search="v0.4.0 结构分区 左上四幕状态竖条 + 纯进度条；铭牌改灰蓝细虚线空心点；任务包固定槽位；场景页传统/ai 原地对比切换 一张订单的两种旅程-mvp-v0.4.0.html">
-  <td><span class="tag-pill ">v0.4.0</span></td>
-  <td><code>2645611</code></td><td>结构分区</td><td class="td-desc">左上四幕状态竖条 + 纯进度条；铭牌改灰蓝细虚线空心点；任务包固定槽位；场景页传统/AI 原地对比切换</td>
-  <td class="td-snap"><code>一张订单的两种旅程-MVP-v0.4.0.html</code><button class="mini-btn" data-copy="/home/user/Doubao/chats/38462718809536770/versions/一张订单的两种旅程-MVP-v0.4.0.html">复制路径</button></td>
-  <td><a class="mini-btn link-btn" href="https://github.com/peterzhangzihui/Enterprise-Digital-Twin-Sandbox/releases/tag/v0.4.0" target="_blank" rel="noopener">GitHub ↗</a></td>
-</tr>
-<tr class="vrow" data-search="v0.3.0 引线修正 引线端点改连楼体 object3d（不再落空地）、加大建筑间距；铭牌与步骤卡造型强区分；三场景页改左图主信息模式 一张订单的两种旅程-mvp-v0.3.0.html">
-  <td><span class="tag-pill ">v0.3.0</span></td>
-  <td><code>9aafd1b</code></td><td>引线修正</td><td class="td-desc">引线端点改连楼体 Object3D（不再落空地）、加大建筑间距；铭牌与步骤卡造型强区分；三场景页改左图主信息模式</td>
-  <td class="td-snap"><code>一张订单的两种旅程-MVP-v0.3.0.html</code><button class="mini-btn" data-copy="/home/user/Doubao/chats/38462718809536770/versions/一张订单的两种旅程-MVP-v0.3.0.html">复制路径</button></td>
-  <td><a class="mini-btn link-btn" href="https://github.com/peterzhangzihui/Enterprise-Digital-Twin-Sandbox/releases/tag/v0.3.0" target="_blank" rel="noopener">GitHub ↗</a></td>
-</tr>
-<tr class="vrow" data-search="v0.2.0 沙盘 mvp 单文件离线沙盘 mvp：标签外扩与固定任务包、进度条点击跳转、三档倍率、标签显隐开关 一张订单的两种旅程-mvp-v0.2.0.html">
-  <td><span class="tag-pill ">v0.2.0</span></td>
-  <td><code>fc0aa23</code></td><td>沙盘 MVP</td><td class="td-desc">单文件离线沙盘 MVP：标签外扩与固定任务包、进度条点击跳转、三档倍率、标签显隐开关</td>
-  <td class="td-snap"><code>一张订单的两种旅程-MVP-v0.2.0.html</code><button class="mini-btn" data-copy="/home/user/Doubao/chats/38462718809536770/versions/一张订单的两种旅程-MVP-v0.2.0.html">复制路径</button></td>
-  <td><a class="mini-btn link-btn" href="https://github.com/peterzhangzihui/Enterprise-Digital-Twin-Sandbox/releases/tag/v0.2.0" target="_blank" rel="noopener">GitHub ↗</a></td>
-</tr>
-<tr class="vrow" data-search="v0.1.0 视觉小样 早期 3d 视觉小样基线：故事主线与视觉方向确认稿 一张订单的两种旅程-v0.1.0-视觉小样.html">
-  <td><span class="tag-pill ">v0.1.0</span></td>
-  <td><code>a817ac8</code></td><td>视觉小样</td><td class="td-desc">早期 3D 视觉小样基线：故事主线与视觉方向确认稿</td>
-  <td class="td-snap"><code>一张订单的两种旅程-v0.1.0-视觉小样.html</code><button class="mini-btn" data-copy="/home/user/Doubao/chats/38462718809536770/versions/一张订单的两种旅程-v0.1.0-视觉小样.html">复制路径</button></td>
-  <td><a class="mini-btn link-btn" href="https://github.com/peterzhangzihui/Enterprise-Digital-Twin-Sandbox/releases/tag/v0.1.0" target="_blank" rel="noopener">GitHub ↗</a></td>
-</tr></tbody>
+        <tr><th>机器 / 环境</th><th>sandbox-3d-sop 技能路径</th><th>版本状态</th></tr>
+        <tr><td>云电脑 vm</td><td><code>/home/user/.doubao/agent_mode/workspace/.user_skills/sandbox-3d-sop/</code></td><td>V2.0.0</td></tr>
+        <tr><td>台式机 NEO-STOCK</td><td><code>C:\Users\ZLS\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.user_skills\sandbox-3d-sop\</code></td><td>V2.0.0</td></tr>
+        <tr><td>笔记本 LENOVO-NEO</td><td><code>C:\Users\ThinkPad\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.user_skills\sandbox-3d-sop\</code></td><td>V2.0.0</td></tr>
       </table>
     </div>
-  </section>
+    <ul style="margin:14px 0 0;padding-left:20px;font-size:13.5px">
+      <li><b>技能标识名不带版本号</b>：目录名与 frontmatter <code>name</code> 固定为 <code>sandbox-3d-sop</code>（相当于唯一 ID，改目录名会导致技能失效或新旧并存）。</li>
+      <li><b>版本号一眼可见</b>：放在 frontmatter <code>description</code> 最开头 <code>【V2.0.0】</code>（技能列表直接显示）和 SKILL.md 一级标题 <code># 3D创作 SOP（V2.0.0）</code>。</li>
+      <li><b>工程红线</b>：单文件内嵌 Three.js r160 零外部依赖；改大 HTML 用唯一字符串替换并断言 count==1，禁用旧偏移切片；Playwright 用 Chromium + SwiftShader 且 <code>offline=True</code> 测真离线。</li>
+      <li><b>测试与交付长期规则</b>：复杂应用交付前必须设计案例测试与用户角色测试并 Loop 到全通过，交付测试结果与报告；用户需要查看/验收/复用的重要产物必须通过文件或链接卡片交付到当前对话。</li>
+    </ul>
+  </div>
 
-  <!-- ===== 规范红线 ===== -->
-  <section id="specs">
-    <div class="sec-head"><h2>可复用规范与红线速查</h2><span class="sec-desc">点击展开详情；命令支持一键复制（完整规范见 SOP 手册）</span></div>
-    <div id="specList">
-      <div class="spec-item open spec-searchable" data-search="工程 改码 红线 three.js 单文件 偏移量 node --check">
-        <button class="spec-btn">1. 工程与改码安全红线 <span class="arr">▸</span></button>
-        <div class="spec-body">
-          <ul class="clean red">
-            <li>单文件自包含：Three.js r160 直接内联在 <code>&lt;script&gt;</code> 中，离线 <code>file://</code> 可跑，零外网依赖。</li>
-            <li>文字一律原生 DOM，禁位图字、禁靠 text-shadow 遮模糊；网格辅助线默认隐藏。</li>
-            <li>大 HTML 修改：严禁多次替换后沿用旧字符偏移量切片（曾切坏 <code>animate()</code>）；一律用唯一字符串精确替换并断言 <code>count==1</code>，改完用 <code>node --check</code> 校验业务 JS。</li>
-            <li>动手大改前先 <code>cp</code> 干净版本到 <code>versions/</code>，出问题直接从快照恢复。</li>
-          </ul>
-        </div>
-      </div>
-      <div class="spec-item open spec-searchable" data-search="视觉 配色 标签 引线 铭牌 步骤卡 任务包 青蓝 亮金 雾灰白 道路">
-        <button class="spec-btn">2. 视觉与标注体系定式 <span class="arr">▸</span></button>
-        <div class="spec-body">
-          <ul class="clean">
-            <li>建筑低饱和多色区分；地面雾灰白 <code>#cbd3da</code>（<code>0xcbd3da</code>）配深灰蓝道路 <code>#4b5d6d</code>（<code>0x4b5d6d</code>），保证白色货车/粒子高对比可见。</li>
-            <li>三类标注强区分：建筑铭牌=灰蓝细虚线+空心点+胶囊；步骤卡=统一青蓝 <code>#2bb5f5</code> 矩形卡+实线（①②③④不配四色）；任务包=亮金 <code>#ffbf5e</code> 粗实线+光晕点+固定槽位文字框。</li>
-            <li>引线端点挂在楼体/席位 <code>Object3D</code> 上，不落地面空地；铭牌不压屋顶；步骤卡引线优先青蓝，与铭牌和金色任务包区分。</li>
-            <li>顶栏左图标+副标 / 中间主标题严格居中（absolute）/ 右功能按钮；左上四幕写全步骤名（不重复小眉题）；底部单行模式+进度条+倍率+播放控制，空格切播放暂停需防按钮原生触发与 <code>e.repeat</code>。</li>
-          </ul>
-        </div>
-      </div>
-      <div class="spec-item spec-searchable" data-search="音效 提示音 背景音乐 风险音 暂停 继续 webaudio 五规则 四tab">
-        <button class="spec-btn">3. 音效五规则（选项一定稿标准） <span class="arr">▸</span></button>
-        <div class="spec-body">
-          <ul class="clean gold">
-            <li>① 传统模式四幕进入步骤时播放柔和步骤音（正弦铃音 440→587.33Hz），用 60ms 防抖 timer 合并同步连跳，保证一次操作只响一声。</li>
-            <li>② 「交付风险正在累积」文字可见 <b>且</b> 地面红色风险波纹可见时，持续播放柔和呼吸提示音（196+293.66Hz、0.5Hz LFO、650Hz 低通、峰值约 0.05），消失后约 0.2s 淡出并 stop/disconnect。</li>
-            <li>③ AI 赋能模式第一至第四幕同样有步骤音，与传统模式一致（注意内部 mode 值是 <code>'traditional'</code> 而非 <code>'trad'</code>）。</li>
-            <li>④ 点击「流程讲解 / 销售场景 / 生产场景 / 管理场景」四个 tab 时，传统和 AI 均不响步骤音（捕获阶段置 <code>suppressStepSound=true</code>，90ms 复位并取消待发 timer）。</li>
-            <li>⑤ 按下暂停后背景音乐与风险持续音一起停（<code>ctx.suspend()</code>、清垫乐 interval、停风险节点），按继续或重播才恢复；空格键走 <code>playBtn.click()</code> 同样联动。提示音开关默认「开」，背景音乐垫乐默认「关」，二者完全独立。</li>
-          </ul>
-        </div>
-      </div>
-      <div class="spec-item spec-searchable" data-search="发布 交付 lark-cli present_files app_id 轮询 链接 强刷">
-        <button class="spec-btn">4. 在线发布与交付红线 <span class="arr">▸</span></button>
-        <div class="spec-body">
-          <ul class="clean red">
-            <li>发布前先重读 <code>.skills/html/SKILL.md</code>；<code>--file-path</code> 只收相对路径，且 <code>cd</code> 与 <code>lark-cli</code> 必须写在同一条命令里。</li>
-            <li>发布异步生效：解析返回 JSON 的 <code>app_id</code> 与 <code>release_id</code>，用 <code>+release-get</code> 间隔 ≥3 秒轮询到 <code>status=finished</code>。Three.js 内联报出的 <code>computed at run time</code> warning 为良性。</li>
-            <li>严格区分三个独立 app_id，绝不错串覆盖：选项一沙盘 <code>app_17mya26x4yc</code>、SOP 手册 <code>app_17mya2n3x24</code>、选项二小样 <code>app_17mybhwejzf</code>。</li>
-            <li>发布完成后<b>禁止</b>用 curl/浏览器再访问线上 URL 自检；只通过 <code>present_files</code> 交付返回的 <code>online_url</code>，最终回复正文里<b>禁止</b>再贴 <code>doubao.link</code> 或 <code>aka.doubaocdn.com</code> 链接。提醒用户客户端按 <b>Ctrl+F5</b> 强刷。</li>
-            <li>3D 页面测试不要用技能自带 <code>shot.py</code>（禁 GPU 导致 WebGL 失败）；用 Playwright 指定 chromium 路径并加 <code>--use-angle=swiftshader --enable-unsafe-swiftshader</code>，用 <code>context(offline=True)</code> 验证真离线。</li>
-          </ul>
-          <pre class="cmd" id="cmdTest">chromium 启动参数：--no-sandbox --disable-dev-shm-usage --use-angle=swiftshader --enable-unsafe-swiftshader
-等待 loader 消失：getComputedStyle(document.querySelector('#loader')).opacity === '0'（SwiftShader 下用 wait_for_function 等真实状态，不盲等固定毫秒）
-选项一钩子：window.__mvp（setMode('traditional'|'ai') / setStage(0..3) / mode / stage）· 音频钩子 __sfxState / __bgmState
-选项二钩子：window.__o2（setStage(n) / selectAgent(key) / stage / mode / selected）</pre>
-          <div class="btn-row"><button class="btn ghost" data-copy-el="cmdTest">复制测试参数与钩子说明</button></div>
-        </div>
-      </div>
-      <div class="spec-item spec-searchable" data-search="git ssh github 推送 tag 版本号 命令">
-        <button class="spec-btn">5. Git / SSH 与版本发布常用命令 <span class="arr">▸</span></button>
-        <div class="spec-body">
-          <pre class="cmd" id="cmdGit"># 仓库根目录（云电脑）
-cd /home/user/Doubao/chats/38462718809536770
-# 选项一新版本（示例）
-cp 一张订单的两种旅程-MVP.html versions/一张订单的两种旅程-MVP-v1.1.0.html
-git add . && git commit -m "v1.1.0: 变更说明" && git tag -a v1.1.0 -m "说明" && git push origin main --tags
-# 选项二版本 tag 带 o2- 前缀（示例 o2-v0.2.0）
-git tag -a o2-v0.2.0 -m "选项二正式交互批次一" && git push origin main o2-v0.2.0</pre>
-          <div class="btn-row"><button class="btn ghost" data-copy-el="cmdGit">复制 Git 命令模板</button></div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <h2 id="sec-local">⑤ 台式机本地归档结构与测试报告</h2>
+  <div class="card">
+    <h3 style="margin-bottom:10px">台式机（NEO-STOCK）核心产物目录（只放核心产物，不放脚本与临时截图）</h3>
+    <div class="tree">D:\ZLS\Documents\Douyin\3D创作\
+├── 3D创作选题方案管理台.html                      ← 上级总管理台（决策总览顶部已加「已落地作品入口」卡）
+├── 数字孪生\                                     ← 选项一
+│   ├── 00-项目在线入口导航.html                   ← 选项一链接归拢页（已更新至 v1.1.0 / SOP V2.0.0）
+│   └── 一张订单的两种旅程-MVP-v1.1.0.html         ← 最新离线版（本地离线直达隔壁多Agent协同 v1.0.0）
+└── 多Agent协同\                                  ← 选项二
+    ├── 00-项目在线入口导航.html                   ← 选项二链接归拢页（已更新至 v1.0.0）
+    ├── 多Agent经营诊断指挥中心-MVP-v1.0.0.html    ← 最新离线定稿（本地离线直达隔壁数字孪生 v1.1.0）
+    ├── v1.0.0-测试报告.md                         ← 定稿测试报告
+    └── README-项目说明.md                         ← 项目说明与版本记录</div>
+    <div class="muted" style="margin-top:10px">提示：日常在本机找链接，直接进对应文件夹双击 <code>00-项目在线入口导航.html</code> 或上级 <code>3D创作选题方案管理台.html</code>。在聊天卡片里预览导航页时，本机相对链接不保证生效。</div>
+  </div>
 
-  <!-- ===== 后续计划与管理 ===== -->
-  <section id="roadmap">
-    <div class="sec-head"><h2>后续管理与验收路线</h2><span class="sec-desc">勾选状态自动保存在当前浏览器本地（localStorage），下次打开不丢失</span></div>
-    <div class="grid-2">
-      <div class="card">
-        <h3>第一步：选项二小样验收清单（待你拍板） <span class="badge b-gold" id="chkProgress">0 / 4 已确认</span></h3>
-        <label class="chk"><input type="checkbox" data-chk="c1"><div><div class="ct">环形大厅整体氛围与视角高低</div><div class="cd">偏暗科技风、圆盘大小与画面疏密是否合适（如需要可微调视角高低/远近）。</div></div></label>
-        <label class="chk"><input type="checkbox" data-chk="c2"><div><div class="ct">5 专员环绕圆桌 + 后方金色主管席层级</div><div class="cd">空间关系是否一眼能看出「专员分头诊断 → 主管汇总决策」。</div></div></label>
-        <label class="chk"><input type="checkbox" data-chk="c3"><div><div class="ct">低饱和分角色配色与铭牌样式</div><div class="cd">销售蓝 / 市场青绿 / 供应链暖棕 / 财务靛蓝 / 生产灰蓝 + 主管亮金是否满意。</div></div></label>
-        <label class="chk"><input type="checkbox" data-chk="c4"><div><div class="ct">右栏 Agent 详情卡三段信息结构</div><div class="cd">「核心指标 → 诊断发现 → 建议动作」是否符合课堂讲授与学员理解习惯。</div></div></label>
-      </div>
-      <div class="card">
-        <h3>第二步：确认小样后的分批推进路线 <span class="badge">先简单后复杂</span></h3>
-        <ul class="clean">
-          <li><b>批次 A（四幕正式剧本与数据流）</b>：把第一至第四幕做成完整故事——①分头诊断（5 专员各自指标异常浮现）→ ②协同核实（跨 Agent 数据请求与证据链连线，明确每条连线承载的业务含义）→ ③汇总归因（数据流汇聚到主管席）→ ④经营决策（一页式决策卡输出）。同步加入对话/结论气泡（固定卡槽不抖动）。</li>
-          <li><b>批次 B（传统 vs AI 实质对比 + 音效 + 标签持久化）</b>：底部「传统月会模式」做层层报表汇总滞后链路，与 AI 指挥中心原地对比；接入 SOP 音效五规则；补齐铭牌 localStorage 持久化与「复位标签」按钮。单页/单批返工 ≤2 轮。</li>
-          <li><b>阶段一验收与冻结</b>：打 <code>o2-v1.0.0</code> 正式 tag，覆盖更新选项二在线应用（<code>--app-id app_17mybhwejzf</code>）。</li>
-          <li><b>阶段二（明确延后，不提前做）</b>：在保留离线剧本的基础上增加「预留 API Key 真模型模式」开关与接口适配层，并先评估合规与网络依赖。</li>
-          <li><b>远期进阶方向（可选）</b>：复杂订单多 Agent 协同博弈版（多轮双向改排产/改交期），作为月度经营诊断的简单版之后的进阶课程。</li>
-        </ul>
-        <div class="btn-row">
-          <button class="btn primary" data-copy-prompt>复制「选项二开工指令」给新会话</button>
-        </div>
-      </div>
-      <div class="card">
-        <h3>本地目录管理结构 <span class="badge">云电脑</span></h3>
-        <div class="tree">/home/user/Doubao/chats/38462718809536770/   ← Git 仓库根目录
-├── 一张订单的两种旅程-MVP.html          ← 选项一主工作文件（当前 v1.0.0）
-├── versions/                            ← 选项一各版本快照（v0.1.0～v1.0.0）
-├── 3D数字孪生沙盘创作SOP与规范-V1.0.md     ← SOP Markdown 源
-├── 3D数字孪生沙盘创作SOP与规范-V1.0.html   ← SOP 离线阅读版（带吸顶目录）
-├── 3D数字孪生项目执行档案与成果管理.html   ← 本看板 HTML
-├── README.md                            ← 项目说明与版本规则
-├── option2-multi-agent/
-│   ├── 多Agent经营诊断指挥中心-MVP.html   ← 选项二主工作文件（当前 o2-v0.1.0）
-│   ├── versions/                        ← 选项二版本快照
-│   └── README.md                        ← 选项二边界、app_id 与版本记录
-└── .git/                                ← Git 历史与远端 tag 映射</div>
-      </div>
-      <div class="card">
-        <h3>跨设备与协作注意事项 <span class="badge b-purple">防踩坑提醒</span></h3>
-        <ul class="clean gold">
-          <li>本仓库与所有代码、快照、SOP 都在 <b>GitHub 与云电脑</b>；若要在台式机 Neo-Stock 或笔记本 Lenovo-Neo 上本地改代码，先 <code>git clone</code> 或 <code>git pull</code> 拉取仓库，不要各自建一套产生分叉。</li>
-          <li>SSH 推送 Key 只配在<b>云电脑</b>（<code>Doubao(云端电脑)</code>）；本地电脑如需推送需另配它自己的 Key，删除重加 Key 不影响仓库历史与 tags。</li>
-          <li>云电脑上的 <code>sandbox-3d-sop</code> 用户级技能不会自动同步到本地电脑；在本地电脑开新会话做 3D 沙盘时，可把 SOP 手册的「附录 A.3 新项目启动 Prompt」贴给 AI 作为对齐依据。</li>
-          <li>在线网页默认「仅创建者可见」；要发给学员或客户时，直接分享链接或在飞书中发送链接即可，不会互相覆盖不同 app_id 的应用。</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+  <div class="card" style="margin-top:16px">
+    <h3 style="margin-bottom:8px">后续阶段（阶段二真模型 / 选项三展厅）开工前确认清单 <button class="btn" id="resetChecks" style="float:right;font-size:11px;padding:3px 8px">重置勾选</button></h3>
+    <div class="muted" style="margin-bottom:8px">勾选状态自动保存在本机当前浏览器，仅作辅助核对。</div>
+    <label class="check-item"><input type="checkbox" data-k="c1"><span>选项一与选项二在授课电脑上离线互跳与在线互跳都实机点过一遍</span></label>
+    <label class="check-item"><input type="checkbox" data-k="c2"><span>阶段二开工前已确认：具体做哪些经营分析、输入数据由谁提供/什么格式</span></label>
+    <label class="check-item"><input type="checkbox" data-k="c3"><span>阶段二开工前已确认：分析结果在界面哪些位置展示、与预设剧本如何区分标注</span></label>
+    <label class="check-item"><input type="checkbox" data-k="c4"><span>已确认 API Key 的安全存放方式、断网兜底方案与课堂网络合规边界</span></label>
+    <label class="check-item"><input type="checkbox" data-k="c5"><span>授课前浏览器 Ctrl+F5 强刷、1080P 投影清晰度与帧率实测通过，并备好截图/录屏兜底</span></label>
+  </div>
 
-  <div class="footer">3D 数字孪生项目执行档案与成果管理 · 归档日期 2026-12-30 · 基于实测运行、Git 提交与发布回执整理</div>
+  <div class="footer">本看板对应文件：仓库根目录 <code>3D数字孪生项目执行档案与成果管理.html</code> ｜ 在线应用 ID：<code>app_17mya7nz6uh</code>（覆盖更新，链接不变）。</div>
 </div>
-
-<div class="lightbox" id="lightbox"><img id="lbImg" src="" alt="放大查看"></div>
-<div id="toast"></div>
-<button class="back-top" id="backTop" title="回到顶部">↑</button>
-
 <script>
 (function(){
-  var toastEl=document.getElementById('toast'),tt=null;
-  function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('show')},2000)}
-  function copyText(txt){
-    if(navigator.clipboard&&window.isSecureContext){
-      navigator.clipboard.writeText(txt).then(function(){toast('已复制到剪贴板')},function(){fallbackCopy(txt)});
-    }else{fallbackCopy(txt)}
-  }
-  function fallbackCopy(txt){
-    var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
-    document.body.appendChild(ta);ta.select();
-    try{document.execCommand('copy');toast('已复制到剪贴板')}catch(e){toast('复制失败，请手动复制')}
-    document.body.removeChild(ta);
-  }
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('[data-copy]');
-    if(b){copyText(b.getAttribute('data-copy'));return}
-    var be=e.target.closest('[data-copy-el]');
-    if(be){var el=document.getElementById(be.getAttribute('data-copy-el'));if(el)copyText(el.textContent);return}
-    if(e.target.closest('[data-copy-prompt]')){
-      copyText('请按《3D数字孪生沙盘创作SOP与规范》与已拍板的选项二方向，继续开发 /home/user/Doubao/chats/38462718809536770/option2-multi-agent/多Agent经营诊断指挥中心-MVP.html 的正式交互。四件事：唯一核心=月度经营诊断四幕多Agent协作剧本；成功标准=四幕数据流与跨Agent消息含义清晰、传统vs AI实质对比成立、音效五规则与标签持久化补齐、三种分辨率0重叠0报错；不做清单=阶段一不接API Key真模型、不改已定稿空间布局与5+1配色；停止线=单批返工≤2轮、每批先出快照再打o2-前缀tag。请先读取当前最新HTML文件再改，并用带唯一字符串精确替换的方式修改。');
-    }
-  });
-
-  // Accordion
-  document.querySelectorAll('.spec-btn').forEach(function(btn){
-    btn.addEventListener('click',function(){btn.parentElement.classList.toggle('open')});
-  });
-
-  // Lightbox
-  var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
-  document.querySelectorAll('.shot-wrap').forEach(function(w){
-    w.addEventListener('click',function(){lbImg.src=w.getAttribute('data-full');lb.classList.add('open')});
-  });
-  lb.addEventListener('click',function(){lb.classList.remove('open')});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open')});
-
-  // Search & filter
-  var gInput=document.getElementById('globalSearch'),tInput=document.getElementById('tableFilter');
-  function applyFilter(){
-    var q=(tInput.value||gInput.value).trim().toLowerCase();
-    var rows=document.querySelectorAll('.vrow'),vis=0;
-    rows.forEach(function(r){
-      var hit=!q||r.getAttribute('data-search').indexOf(q)>=0;
-      r.classList.toggle('hidden-by-filter',!hit);if(hit)vis++;
-    });
-    document.getElementById('filterCount').textContent='显示 '+vis+' / '+rows.length+' 个版本';
-    var sq=gInput.value.trim().toLowerCase();
-    document.querySelectorAll('.spec-searchable').forEach(function(s){
-      var body=s.querySelector('.spec-body').textContent.toLowerCase();
-      var hit=!sq||s.getAttribute('data-search').indexOf(sq)>=0||body.indexOf(sq)>=0||s.querySelector('.spec-btn').textContent.toLowerCase().indexOf(sq)>=0;
-      s.classList.toggle('hidden-by-filter',!hit);
-      if(sq&&hit)s.classList.add('open');
-    });
-  }
-  gInput.addEventListener('input',applyFilter);tInput.addEventListener('input',applyFilter);
-
-  // Checklist persistence
-  var KEY='o2_sample_check_v1';
-  function loadChecks(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
-  function refreshProgress(){
-    var boxes=document.querySelectorAll('[data-chk]'),done=0;
-    boxes.forEach(function(b){if(b.checked)done++});
-    document.getElementById('chkProgress').textContent=done+' / '+boxes.length+' 已确认';
-  }
-  var saved=loadChecks();
-  document.querySelectorAll('[data-chk]').forEach(function(b){
-    b.checked=!!saved[b.getAttribute('data-chk')];
-    if(b.checked)b.closest('.chk').classList.add('done');
-    b.addEventListener('change',function(){
-      var st=loadChecks();st[b.getAttribute('data-chk')]=b.checked;
-      try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
-      b.closest('.chk').classList.toggle('done',b.checked);refreshProgress();
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copy');
+      function done(){var t=b.textContent;b.textContent='已复制 ✓';setTimeout(function(){b.textContent=t},1300)}
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){done()})}
+      else{var ta=document.createElement('textarea');ta.value=u;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done()}
     });
   });
-  document.getElementById('resetChecksBtn').addEventListener('click',function(){
-    try{localStorage.removeItem(KEY)}catch(e){}
-    document.querySelectorAll('[data-chk]').forEach(function(b){b.checked=false;b.closest('.chk').classList.remove('done')});
-    refreshProgress();toast('已重置验收勾选');
+  var KEY='s3d_archive_checks_v2';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
+  var st=load();
+  document.querySelectorAll('.check-item input').forEach(function(inp){
+    var k=inp.getAttribute('data-k');
+    inp.checked=!!st[k];
+    inp.closest('.check-item').classList.toggle('done',inp.checked);
+    inp.addEventListener('change',function(){
+      st[k]=inp.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+      inp.closest('.check-item').classList.toggle('done',inp.checked);
+    });
   });
-  refreshProgress();
-
-  // Scrollspy & back-top
-  var links=Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
-  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
-  var bt=document.getElementById('backTop');
-  bt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
-  window.addEventListener('scroll',function(){
-    var y=window.scrollY+110,cur=0;
-    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
-    links.forEach(function(a,i){a.classList.toggle('active',i===cur)});
-    bt.classList.toggle('show',window.scrollY>400);
+  document.getElementById('resetChecks').addEventListener('click',function(){
+    st={};try{localStorage.removeItem(KEY)}catch(e){}
+    document.querySelectorAll('.check-item input').forEach(function(i){i.checked=false;i.closest('.check-item').classList.remove('done')});
   });
 })();
 </script>
